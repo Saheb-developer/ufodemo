@@ -107,8 +107,6 @@
             text-decoration: none;
         }
 
-        .icon-btn:active { background: rgba(255,255,255,0.1); }
-
         .badge {
             position: absolute;
             top: 2px;
@@ -166,7 +164,6 @@
         }
 
         .section { padding: 16px 0 24px; }
-
         .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; }
 
         .offers-grid { display: grid; gap: 10px; }
@@ -219,8 +216,6 @@
             display: inline-block;
         }
 
-        .offer-add-btn:active { background: var(--green-dark); }
-
         .category-filter {
             display: flex;
             gap: 6px;
@@ -265,21 +260,8 @@
         }
 
         .menu-item-name { font-size: 0.9rem; font-weight: 600; }
-
-        .menu-item-badge {
-            font-size: 0.6rem;
-            color: var(--yellow);
-            font-weight: 600;
-            margin-left: 8px;
-        }
-
-        .menu-item-desc {
-            font-size: 0.7rem;
-            color: var(--gray-light);
-            margin-bottom: 12px;
-            line-height: 1.4;
-        }
-
+        .menu-item-badge { font-size: 0.6rem; color: var(--yellow); font-weight: 600; margin-left: 8px; }
+        .menu-item-desc { font-size: 0.7rem; color: var(--gray-light); margin-bottom: 12px; line-height: 1.4; }
         .menu-item-sizes { display: flex; gap: 6px; margin-bottom: 12px; }
 
         .size-option {
@@ -317,7 +299,6 @@
             transition: all 0.15s;
         }
 
-        .menu-item-action:active { background: var(--green-dark); }
         .menu-item-action.added { background: rgba(37,211,102,0.2); color: var(--green); }
 
         .overlay {
@@ -366,27 +347,9 @@
         }
 
         .cart-title { font-size: 1rem; font-weight: 700; }
+        .cart-clear-btn { background: none; border: none; color: var(--red); font-size: 0.72rem; cursor: pointer; }
 
-        .cart-clear-btn {
-            background: none;
-            border: none;
-            color: var(--red);
-            font-size: 0.72rem;
-            cursor: pointer;
-            padding: 6px 10px;
-            border-radius: 15px;
-            transition: all 0.2s;
-        }
-
-        .cart-clear-btn:active { background: rgba(231,76,60,0.15); }
-
-        .cart-body {
-            flex: 1;
-            overflow-y: auto;
-            padding: 8px 20px;
-            -webkit-overflow-scrolling: touch;
-        }
-
+        .cart-body { flex: 1; overflow-y: auto; padding: 8px 20px; -webkit-overflow-scrolling: touch; }
         .cart-empty { text-align: center; padding: 40px; color: var(--gray-light); }
         .cart-empty-icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.5; }
 
@@ -401,14 +364,12 @@
 
         .cart-item-details h4 { font-size: 0.82rem; }
         .cart-item-details .meta { font-size: 0.65rem; color: var(--gray-light); }
-
         .cart-item-price { font-weight: 600; font-size: 0.8rem; color: var(--orange); white-space: nowrap; }
         .cart-item-controls { display: flex; align-items: center; gap: 8px; }
         .qty-control { display: flex; align-items: center; gap: 4px; }
 
         .qty-btn {
-            width: 28px;
-            height: 28px;
+            width: 28px; height: 28px;
             border-radius: 50%;
             border: 1px solid var(--border);
             background: none;
@@ -420,30 +381,11 @@
             justify-content: center;
         }
 
-        .qty-btn:active { background: var(--orange); border-color: var(--orange); }
         .qty-value { font-weight: 600; font-size: 0.8rem; min-width: 20px; text-align: center; }
+        .remove-item-btn { background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 0.85rem; }
 
-        .remove-item-btn {
-            background: none;
-            border: none;
-            color: #e74c3c;
-            cursor: pointer;
-            font-size: 0.85rem;
-        }
-
-        .cart-footer {
-            padding: 14px 20px 20px;
-            border-top: 1px solid var(--border);
-        }
-
-        .cart-summary {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
+        .cart-footer { padding: 14px 20px 20px; border-top: 1px solid var(--border); }
+        .cart-summary { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.9rem; font-weight: 600; }
         .cart-total-amount { font-size: 1.3rem; font-weight: 800; color: var(--orange); }
 
         .cart-checkout-btn {
@@ -458,27 +400,35 @@
             cursor: pointer;
         }
 
-        .cart-checkout-btn:active { background: var(--green-dark); }
-
-        .toast {
+        /* TOAST - Fixed positioning and animation */
+        .toast-container {
             position: fixed;
             bottom: 120px;
             left: 50%;
-            transform: translateX(-50%) translateY(120px);
-            background: var(--card);
-            color: var(--white);
-            padding: 10px 20px;
-            border-radius: 25px;
-            font-size: 0.78rem;
-            font-weight: 500;
-            border: 1px solid var(--border);
-            z-index: 300;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            white-space: nowrap;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transform: translateX(-50%);
+            z-index: 9999;
+            pointer-events: none;
         }
 
-        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast {
+            background: var(--card);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--green);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .toast.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
         .bottom-nav {
             position: fixed;
@@ -512,7 +462,6 @@
 
         .nav-btn-secondary { background: transparent; color: var(--white); border: 1px solid var(--border); }
         .nav-btn-primary { background: var(--green); color: white; flex: 2; }
-        .nav-btn:active { transform: scale(0.95); }
 
         .site-footer {
             text-align: center;
@@ -536,7 +485,6 @@
             border: 1px solid var(--border);
         }
 
-        .social-link:active { border-color: var(--orange); color: var(--orange); }
         .footer-note { font-size: 0.6rem; color: var(--gray); opacity: 0.7; }
 
         @media (min-width: 600px) {
@@ -548,8 +496,10 @@
     </style>
 </head>
 <body>
-    <!-- Toast Notification -->
-    <div class="toast" id="toast"></div>
+    <!-- Toast Container -->
+    <div class="toast-container">
+        <div class="toast" id="toast"></div>
+    </div>
 
     <!-- Cart Overlay -->
     <div class="overlay" id="cartOverlay"></div>
@@ -588,7 +538,6 @@
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="main-container">
         <section class="hero">
             <div class="hero-badge">🍕 Fresh & Hot Pizzas</div>
@@ -666,7 +615,6 @@
         </footer>
     </main>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
         <a href="tel:9797621338" class="nav-btn nav-btn-secondary">📞 Call</a>
         <button class="nav-btn nav-btn-secondary" id="bottomCartBtn">
@@ -678,7 +626,6 @@
     <script>
         'use strict';
 
-        // ============ DATA ============
         var MENU_DATA = [
             { id: 1, name: 'Chicken Delight', desc: 'Onion & Chicken Tikka', sizes: [{s:'7"',p:220},{s:'10"',p:499},{s:'12"',p:599}], cat: 'nonveg', best: false },
             { id: 2, name: 'Chicago BBQ', desc: 'Onion, Capsicum & BBQ Chicken', sizes: [{s:'7"',p:220},{s:'10"',p:499},{s:'12"',p:599}], cat: 'nonveg', best: false },
@@ -701,18 +648,16 @@
             { id: 19, name: 'Peri Peri Veg', desc: 'Peri Peri Sauce, Onion, Paneer, Mushroom & Paprika', sizes: [{s:'7"',p:290},{s:'10"',p:599},{s:'12"',p:799}], cat: 'veg', best: true }
         ];
 
-        // ============ STATE ============
-        var cart = JSON.parse(localStorage.getItem('ufosCartV4')) || [];
+        var cart = JSON.parse(localStorage.getItem('ufosCartV5')) || [];
         var selectedSizes = {};
         var buttonTimers = {};
         var toastTimer = null;
 
         function saveCart() {
-            localStorage.setItem('ufosCartV4', JSON.stringify(cart));
+            localStorage.setItem('ufosCartV5', JSON.stringify(cart));
             refreshCartUI();
         }
 
-        // ============ CART FUNCTIONS ============
         function addToCart(name, price, size, btnElement) {
             if (selectedSizes[name]) {
                 price = selectedSizes[name].price;
@@ -731,7 +676,6 @@
 
             saveCart();
 
-            // Button animation - show "Added!" for 1 second
             if (btnElement) {
                 var originalText = btnElement.textContent;
                 btnElement.textContent = '✓ Added!';
@@ -748,7 +692,7 @@
                 }, 1000);
             }
 
-            showToast(name + ' added to cart ✓');
+            showToast(name + ' added to cart');
         }
 
         function addOfferToCart(name, price) {
@@ -763,7 +707,7 @@
             }
 
             saveCart();
-            showToast(name + ' added to cart ✓');
+            showToast(name + ' added to cart');
         }
 
         function removeFromCart(index) {
@@ -788,7 +732,7 @@
             cart = [];
             saveCart();
             closeCart();
-            showToast('Cart cleared ✓');
+            showToast('Cart cleared');
         }
 
         function getCartTotal() {
@@ -803,7 +747,6 @@
             }, 0);
         }
 
-        // ============ UI UPDATES ============
         function refreshCartUI() {
             updateBadges();
             renderCartDrawer();
@@ -837,10 +780,7 @@
                 for (var i = 0; i < cart.length; i++) {
                     var item = cart[i];
                     html += '<div class="cart-item">' +
-                        '<div class="cart-item-details">' +
-                        '<h4>' + item.name + '</h4>' +
-                        '<span class="meta">' + item.size + ' · ₹' + item.price + ' × ' + item.quantity + '</span>' +
-                        '</div>' +
+                        '<div class="cart-item-details"><h4>' + item.name + '</h4><span class="meta">' + item.size + ' · ₹' + item.price + ' × ' + item.quantity + '</span></div>' +
                         '<div class="cart-item-controls">' +
                         '<div class="qty-control">' +
                         '<button class="qty-btn" data-action="decrease" data-index="' + i + '">−</button>' +
@@ -849,16 +789,11 @@
                         '</div>' +
                         '<span class="cart-item-price">₹' + (item.price * item.quantity) + '</span>' +
                         '<button class="remove-item-btn" data-action="remove" data-index="' + i + '">✕</button>' +
-                        '</div>' +
-                        '</div>';
+                        '</div></div>';
                 }
                 body.innerHTML = html;
-                footer.innerHTML = '<div class="cart-summary">' +
-                    '<span>Total (' + count + ' items)</span>' +
-                    '<span class="cart-total-amount">₹' + total + '</span>' +
-                    '</div>' +
+                footer.innerHTML = '<div class="cart-summary"><span>Total (' + count + ' items)</span><span class="cart-total-amount">₹' + total + '</span></div>' +
                     '<button class="cart-checkout-btn" id="checkoutBtn">💬 Order Now via WhatsApp</button>';
-
                 attachCartItemEvents();
             }
         }
@@ -870,11 +805,8 @@
                     e.stopPropagation();
                     var action = this.getAttribute('data-action');
                     var index = parseInt(this.getAttribute('data-index'));
-                    if (action === 'increase') {
-                        updateCartQty(index, 1);
-                    } else if (action === 'decrease') {
-                        updateCartQty(index, -1);
-                    }
+                    if (action === 'increase') updateCartQty(index, 1);
+                    else if (action === 'decrease') updateCartQty(index, -1);
                 });
             });
 
@@ -882,18 +814,14 @@
             removeBtns.forEach(function(btn) {
                 btn.addEventListener('click', function(e) {
                     e.stopPropagation();
-                    var index = parseInt(this.getAttribute('data-index'));
-                    removeFromCart(index);
+                    removeFromCart(parseInt(this.getAttribute('data-index')));
                 });
             });
 
             var checkoutBtn = document.getElementById('checkoutBtn');
-            if (checkoutBtn) {
-                checkoutBtn.addEventListener('click', checkoutWhatsApp);
-            }
+            if (checkoutBtn) checkoutBtn.addEventListener('click', checkoutWhatsApp);
         }
 
-        // ============ CART DRAWER ============
         function openCart() {
             renderCartDrawer();
             document.getElementById('cartDrawer').classList.add('open');
@@ -907,7 +835,6 @@
             document.body.style.overflow = '';
         }
 
-        // ============ CHECKOUT ============
         function checkoutWhatsApp() {
             if (cart.length === 0) {
                 showToast('Add items to your cart first!');
@@ -916,111 +843,80 @@
 
             var msg = '🛒 *New Order - UFO\'s Pizza*%0A%0A';
             cart.forEach(function(item, i) {
-                msg += (i + 1) + '. ' + item.name + '%0A';
-                msg += '   📏 ' + item.size + ' × ' + item.quantity + ' = ₹' + (item.price * item.quantity) + '%0A%0A';
+                msg += (i + 1) + '. ' + item.name + '%0A   📏 ' + item.size + ' × ' + item.quantity + ' = ₹' + (item.price * item.quantity) + '%0A%0A';
             });
-            msg += '%0A💰 *Total: ₹' + getCartTotal() + '*%0A';
-            msg += '📦 *Items: ' + getCartCount() + '*%0A%0A';
-            msg += '📍 Delivery via Pathao%0A';
-            msg += '⏰ Pre-order: 30min-2hr before%0A%0A';
-            msg += '✅ Please confirm and share delivery time.%0A🙏 Thank you!';
+            msg += '%0A💰 *Total: ₹' + getCartTotal() + '*%0A📦 *Items: ' + getCartCount() + '*%0A%0A';
+            msg += '📍 Delivery via Pathao%0A⏰ Pre-order: 30min-2hr before%0A%0A✅ Please confirm and share delivery time.%0A🙏 Thank you!';
 
             window.open('https://wa.me/919797621338?text=' + msg, '_blank');
             showToast('Opening WhatsApp...');
         }
 
-        // ============ TOAST ============
+        // ============ FIXED TOAST SYSTEM ============
         function showToast(message) {
             var toast = document.getElementById('toast');
             
             // Clear any existing timer
-            if (toastTimer) {
+            if (toastTimer !== null) {
                 clearTimeout(toastTimer);
                 toastTimer = null;
             }
             
-            // Reset animation
-            toast.classList.remove('show');
+            // Hide toast instantly
+            toast.classList.remove('visible');
             
-            // Force reflow to restart animation
-            void toast.offsetWidth;
-            
-            // Show toast
-            toast.textContent = message;
-            toast.classList.add('show');
-            
-            // Hide after exactly 2 seconds
-            toastTimer = setTimeout(function() {
-                toast.classList.remove('show');
-                toastTimer = null;
-            }, 2000);
+            // Update text after tiny delay to allow CSS transition to reset
+            setTimeout(function() {
+                toast.textContent = message;
+                toast.classList.add('visible');
+                
+                // Set timer to hide
+                toastTimer = setTimeout(function() {
+                    toast.classList.remove('visible');
+                    toastTimer = null;
+                }, 2000);
+            }, 50);
         }
 
-        // ============ MENU FILTER ============
         function filterMenu(category) {
             var chips = document.querySelectorAll('#categoryFilter .filter-chip');
             chips.forEach(function(chip) {
                 chip.classList.remove('active');
-                if (chip.getAttribute('data-filter') === category) {
-                    chip.classList.add('active');
-                }
+                if (chip.getAttribute('data-filter') === category) chip.classList.add('active');
             });
 
             var items = document.querySelectorAll('#menuList .menu-item');
             items.forEach(function(item) {
-                if (category === 'all') {
-                    item.style.display = '';
-                } else if (category === 'bestseller') {
-                    item.style.display = item.getAttribute('data-best') === 'true' ? '' : 'none';
-                } else {
-                    item.style.display = item.getAttribute('data-cat') === category ? '' : 'none';
-                }
+                if (category === 'all') item.style.display = '';
+                else if (category === 'bestseller') item.style.display = item.getAttribute('data-best') === 'true' ? '' : 'none';
+                else item.style.display = item.getAttribute('data-cat') === category ? '' : 'none';
             });
         }
 
-        // ============ SIZE SELECTION ============
         function selectSize(btnElement, itemName, price, size) {
             var parent = btnElement.parentElement;
-            var allSizes = parent.querySelectorAll('.size-option');
-            allSizes.forEach(function(s) { s.classList.remove('selected'); });
+            parent.querySelectorAll('.size-option').forEach(function(s) { s.classList.remove('selected'); });
             btnElement.classList.add('selected');
             selectedSizes[itemName] = { price: price, size: size };
         }
 
-        // ============ RENDER MENU ============
         function renderMenu() {
             var container = document.getElementById('menuList');
             var html = '';
 
             MENU_DATA.forEach(function(item) {
-                var defaultSize = item.sizes[0];
+                var d = item.sizes[0];
                 html += '<div class="menu-item" data-cat="' + item.cat + '" data-best="' + item.best + '">';
-                html += '<div class="menu-item-header">';
-                html += '<h3 class="menu-item-name">' + item.name + '</h3>';
-                if (item.best) {
-                    html += '<span class="menu-item-badge">★ Popular</span>';
-                }
-                html += '</div>';
-                html += '<p class="menu-item-desc">' + item.desc + '</p>';
-                html += '<div class="menu-item-sizes">';
+                html += '<div class="menu-item-header"><h3 class="menu-item-name">' + item.name + '</h3>';
+                if (item.best) html += '<span class="menu-item-badge">★ Popular</span>';
+                html += '</div><p class="menu-item-desc">' + item.desc + '</p><div class="menu-item-sizes">';
 
                 item.sizes.forEach(function(s, idx) {
-                    html += '<button class="size-option' + (idx === 0 ? ' selected' : '') + '" ' +
-                        'data-item-name="' + item.name + '" ' +
-                        'data-price="' + s.p + '" ' +
-                        'data-size="' + s.s + '">' +
-                        '<span class="size-label">' + s.s + '</span>' +
-                        '<span class="size-price">₹' + s.p + '</span>' +
-                        '</button>';
+                    html += '<button class="size-option' + (idx === 0 ? ' selected' : '') + '" data-item-name="' + item.name + '" data-price="' + s.p + '" data-size="' + s.s + '">';
+                    html += '<span class="size-label">' + s.s + '</span><span class="size-price">₹' + s.p + '</span></button>';
                 });
 
-                html += '</div>';
-                html += '<button class="menu-item-action" ' +
-                    'data-item-name="' + item.name + '" ' +
-                    'data-default-price="' + defaultSize.p + '" ' +
-                    'data-default-size="' + defaultSize.s + '">' +
-                    '🛒 Add to Cart</button>';
-                html += '</div>';
+                html += '</div><button class="menu-item-action" data-item-name="' + item.name + '" data-default-price="' + d.p + '" data-default-size="' + d.s + '">🛒 Add to Cart</button></div>';
             });
 
             container.innerHTML = html;
@@ -1028,67 +924,42 @@
         }
 
         function attachMenuEvents() {
-            // Size selection
-            var sizeOptions = document.querySelectorAll('#menuList .size-option');
-            sizeOptions.forEach(function(option) {
-                option.addEventListener('click', function(e) {
+            document.querySelectorAll('#menuList .size-option').forEach(function(opt) {
+                opt.addEventListener('click', function(e) {
                     e.stopPropagation();
-                    var itemName = this.getAttribute('data-item-name');
-                    var price = parseInt(this.getAttribute('data-price'));
-                    var size = this.getAttribute('data-size');
-                    selectSize(this, itemName, price, size);
+                    selectSize(this, this.getAttribute('data-item-name'), parseInt(this.getAttribute('data-price')), this.getAttribute('data-size'));
                 });
             });
 
-            // Add to cart buttons
-            var addBtns = document.querySelectorAll('#menuList .menu-item-action');
-            addBtns.forEach(function(btn) {
+            document.querySelectorAll('#menuList .menu-item-action').forEach(function(btn) {
                 btn.addEventListener('click', function(e) {
                     e.stopPropagation();
-                    var itemName = this.getAttribute('data-item-name');
-                    var defaultPrice = parseInt(this.getAttribute('data-default-price'));
-                    var defaultSize = this.getAttribute('data-default-size');
-                    var price = defaultPrice;
-                    var size = defaultSize;
-
-                    if (selectedSizes[itemName]) {
-                        price = selectedSizes[itemName].price;
-                        size = selectedSizes[itemName].size;
-                    }
-
-                    addToCart(itemName, price, size, this);
+                    var name = this.getAttribute('data-item-name');
+                    var price = parseInt(this.getAttribute('data-default-price'));
+                    var size = this.getAttribute('data-default-size');
+                    if (selectedSizes[name]) { price = selectedSizes[name].price; size = selectedSizes[name].size; }
+                    addToCart(name, price, size, this);
                 });
             });
         }
 
-        // ============ EVENT LISTENERS ============
         function initEventListeners() {
-            // Cart overlay
             document.getElementById('cartOverlay').addEventListener('click', closeCart);
-
-            // Cart buttons
             document.getElementById('cartIconBtn').addEventListener('click', openCart);
             document.getElementById('bottomCartBtn').addEventListener('click', openCart);
             document.getElementById('clearCartBtn').addEventListener('click', clearCart);
             document.getElementById('orderNowBtn').addEventListener('click', checkoutWhatsApp);
 
-            // Category filter
-            var filterChips = document.querySelectorAll('#categoryFilter .filter-chip');
-            filterChips.forEach(function(chip) {
-                chip.addEventListener('click', function() {
-                    filterMenu(this.getAttribute('data-filter'));
-                });
+            document.querySelectorAll('#categoryFilter .filter-chip').forEach(function(chip) {
+                chip.addEventListener('click', function() { filterMenu(this.getAttribute('data-filter')); });
             });
 
-            // Offer buttons
-            var offerBtns = document.querySelectorAll('.add-offer-btn');
-            offerBtns.forEach(function(btn) {
+            document.querySelectorAll('.add-offer-btn').forEach(function(btn) {
                 btn.addEventListener('click', function() {
                     addOfferToCart(this.getAttribute('data-name'), parseInt(this.getAttribute('data-price')));
                 });
             });
 
-            // View menu button
             var viewMenuBtn = document.getElementById('viewMenuBtn');
             if (viewMenuBtn) {
                 viewMenuBtn.addEventListener('click', function(e) {
@@ -1097,31 +968,21 @@
                 });
             }
 
-            // Swipe to close cart
             var startY = 0;
             var drawer = document.getElementById('cartDrawer');
-            drawer.addEventListener('touchstart', function(e) {
-                startY = e.touches[0].clientY;
-            }, { passive: true });
+            drawer.addEventListener('touchstart', function(e) { startY = e.touches[0].clientY; }, { passive: true });
             drawer.addEventListener('touchmove', function(e) {
-                if (e.touches[0].clientY - startY > 70) {
-                    closeCart();
-                }
+                if (e.touches[0].clientY - startY > 70) closeCart();
             }, { passive: true });
 
-            // ESC key
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') closeCart();
-            });
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeCart(); });
         }
 
-        // ============ INIT ============
         function init() {
             renderMenu();
             updateBadges();
             renderCartDrawer();
             initEventListeners();
-            console.log('🚀 UFO\'s Pizza & Cafe - Ready');
         }
 
         if (document.readyState === 'loading') {
