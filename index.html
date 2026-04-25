@@ -2,1390 +2,1133 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UFO's Pizza & Cafe - Order Online</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="UFO's Pizza & Cafe - Best pizzas in town. Order online, fast delivery via Pathao.">
+    <meta name="theme-color" content="#111111">
+    <title>UFO's Pizza & Cafe - Best Pizza Delivery</title>
+    
     <style>
         :root {
-            --primary: #ff6b35;
-            --primary-dark: #e55a2b;
-            --dark: #0a0a0a;
-            --darker: #1a1a2e;
-            --card: #1e2a3a;
-            --text: #fff;
-            --text-light: #aaa;
-            --whatsapp: #25D366;
-            --call: #4CAF50;
-            --gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            --orange: #ff6b35;
+            --yellow: #ffb703;
+            --dark: #1a1a1a;
+            --darker: #111111;
+            --card: #1e1e1e;
+            --green: #25D366;
+            --green-dark: #1fb855;
+            --gray: #6c757d;
+            --gray-light: #999;
+            --white: #ffffff;
+            --border: #2a2a2a;
+            --red: #e6392a;
+            --radius: 16px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: var(--dark);
-            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--darker);
+            color: var(--white);
             line-height: 1.5;
-            -webkit-tap-highlight-color: transparent;
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
+            padding-bottom: 90px;
+            min-height: 100vh;
         }
 
-        /* Mobile Bottom Navigation */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(26, 26, 46, 0.98);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            display: flex;
-            justify-content: space-around;
-            padding: 8px 5px 12px;
-            z-index: 999;
-            border-top: 1px solid rgba(255,107,53,0.3);
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
-        }
-
-        .bottom-nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            color: var(--text-light);
-            text-decoration: none;
-            font-size: 0.65rem;
-            font-weight: 500;
-            transition: all 0.3s;
-            padding: 5px 10px;
-            border-radius: 12px;
-            min-width: 55px;
-        }
-
-        .bottom-nav-item.active {
-            color: var(--primary);
-        }
-
-        .bottom-nav-item .nav-icon {
-            font-size: 1.3rem;
-            transition: transform 0.3s;
-        }
-
-        .bottom-nav-item:active .nav-icon {
-            transform: scale(1.2);
-        }
-
-        /* Floating Action Buttons */
-        .fab-container {
-            position: fixed;
-            bottom: 80px;
-            right: 20px;
-            z-index: 998;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .fab {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-            text-decoration: none;
-        }
-
-        .fab-whatsapp {
-            background: var(--whatsapp);
-            color: white;
-            animation: fabPulse 2s infinite;
-        }
-
-        .fab-call {
-            background: var(--call);
-            color: white;
-        }
-
-        @keyframes fabPulse {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
-            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-
-        .fab:active {
-            transform: scale(0.9);
-        }
-
-        .fab-label {
-            position: absolute;
-            right: 65px;
-            background: var(--card);
-            color: var(--text);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            white-space: nowrap;
-            opacity: 0;
-            transition: opacity 0.3s;
-            pointer-events: none;
-        }
-
-        .fab:hover .fab-label,
-        .fab:active .fab-label {
-            opacity: 1;
-        }
-
-        /* Header */
         .header {
-            background: var(--gradient);
-            padding: 12px 0;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.5);
-            border-bottom: 2px solid var(--primary);
+            background: rgba(17,17,17,0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 100;
         }
 
-        .nav-container {
-            max-width: 1200px;
+        .header-inner {
+            max-width: 680px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 15px;
         }
 
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 900;
-            color: var(--primary);
-            text-shadow: 0 0 15px rgba(255,107,53,0.4);
-            letter-spacing: 2px;
-            line-height: 1;
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 8px;
         }
 
-        .logo span {
-            color: var(--text);
-            font-size: 0.7rem;
-            display: block;
-            letter-spacing: 3px;
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--orange);
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            color: var(--gray);
+            font-size: 0.55rem;
             font-weight: 400;
+            letter-spacing: 2.5px;
+            display: block;
+            text-transform: uppercase;
         }
 
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, rgba(26,26,46,0.95), rgba(15,52,96,0.9)), 
-                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="30" cy="30" r="25" fill="%23ff6b35" opacity="0.15"/><circle cx="170" cy="80" r="35" fill="%23ff6b35" opacity="0.1"/><circle cx="100" cy="150" r="20" fill="%23ff6b35" opacity="0.2"/><path d="M0 100 Q50 50 100 100 T200 100" stroke="%23ff6b35" stroke-width="2" fill="none" opacity="0.1"/></svg>');
-            background-size: cover;
-            padding: 40px 15px;
-            text-align: center;
-            border-bottom: 2px solid var(--primary);
+        .logo-link { text-decoration: none; display: flex; align-items: center; }
+
+        .header-actions { display: flex; gap: 8px; align-items: center; }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            text-decoration: none;
         }
+
+        .icon-btn:active { background: rgba(255,255,255,0.1); }
+
+        .badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: var(--red);
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 0.6rem;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--darker);
+        }
+
+        .badge.show { display: flex; }
+
+        .main-container { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+
+        .hero { text-align: center; padding: 32px 0 20px; }
 
         .hero-badge {
             display: inline-block;
-            background: rgba(255,107,53,0.2);
-            border: 1px solid var(--primary);
-            padding: 5px 15px;
+            background: rgba(255,107,53,0.1);
+            border: 1px solid rgba(255,107,53,0.3);
+            padding: 6px 14px;
             border-radius: 20px;
-            font-size: 0.75rem;
-            color: var(--primary);
-            margin-bottom: 15px;
-            animation: fadeInDown 0.5s;
-        }
-
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .hero h1 {
-            font-size: 2.2rem;
-            font-weight: 900;
-            margin-bottom: 8px;
-            line-height: 1.2;
-        }
-
-        .hero h1 .highlight {
-            background: linear-gradient(45deg, #ff6b35, #ff8c42);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 0.9rem;
-            color: var(--text-light);
-            margin-bottom: 20px;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 12px 24px;
-            border-radius: 25px;
-            text-decoration: none;
+            font-size: 0.7rem;
+            color: var(--orange);
             font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
+            margin-bottom: 16px;
         }
 
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-            box-shadow: 0 4px 15px rgba(255,107,53,0.3);
-        }
+        .hero h1 { font-size: 2rem; font-weight: 800; margin-bottom: 6px; }
+        .hero h1 .highlight { color: var(--orange); }
+        .hero-subtitle { color: var(--gray-light); font-size: 0.85rem; }
 
-        .btn-whatsapp {
-            background: var(--whatsapp);
-            color: white;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-        }
-
-        .btn:active {
-            transform: scale(0.95);
-        }
-
-        /* Offer Banner */
-        .offer-banner {
-            background: linear-gradient(135deg, #ff6b35, #e55a2b);
-            padding: 12px;
-            text-align: center;
-            font-weight: 600;
-            font-size: 0.85rem;
+        .quick-info {
             display: flex;
-            align-items: center;
-            justify-content: center;
             gap: 8px;
-            overflow: hidden;
-            white-space: nowrap;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
-        .offer-banner .marquee {
-            animation: marquee 15s linear infinite;
+        .quick-info-item {
+            background: var(--card);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: var(--gray-light);
+            border: 1px solid var(--border);
         }
 
-        @keyframes marquee {
-            0% { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
-        }
+        .section { padding: 16px 0 24px; }
 
-        /* Sections */
-        .section {
-            padding: 30px 15px;
-        }
+        .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; }
 
-        .section-title {
-            font-size: 1.5rem;
-            font-weight: 800;
-            margin-bottom: 25px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .section-title::after {
-            content: '';
-            flex: 1;
-            height: 2px;
-            background: linear-gradient(90deg, var(--primary), transparent);
-        }
-
-        /* Offer Cards */
-        .offers-scroll {
-            display: flex;
-            gap: 15px;
-            overflow-x: auto;
-            padding: 5px 0;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-        }
-
-        .offers-scroll::-webkit-scrollbar {
-            display: none;
-        }
+        .offers-grid { display: grid; gap: 10px; }
 
         .offer-card {
-            min-width: 280px;
             background: var(--card);
-            border-radius: 20px;
-            padding: 20px;
-            scroll-snap-align: start;
-            border: 1px solid rgba(255,107,53,0.2);
-            flex-shrink: 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
         }
 
         .offer-card.featured {
-            border-color: var(--primary);
-            box-shadow: 0 0 30px rgba(255,107,53,0.2);
-            position: relative;
-            overflow: hidden;
+            border-color: rgba(255,107,53,0.4);
+            background: linear-gradient(135deg, rgba(255,107,53,0.06), rgba(255,107,53,0.02));
         }
 
-        .offer-card.featured::before {
-            content: 'BEST DEAL';
-            position: absolute;
-            top: 10px;
-            right: -30px;
-            background: var(--primary);
+        .offer-tag {
+            display: inline-block;
+            background: var(--orange);
             color: white;
-            padding: 3px 35px;
-            font-size: 0.65rem;
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border-radius: 10px;
             font-weight: 700;
-            transform: rotate(45deg);
+            margin-bottom: 6px;
         }
 
-        .offer-card .offer-emoji {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+        .offer-info h3 { font-size: 0.95rem; margin-bottom: 2px; }
+        .offer-info p { font-size: 0.7rem; color: var(--gray-light); }
+
+        .offer-price-section { text-align: right; flex-shrink: 0; }
+        .offer-price { font-size: 1.6rem; font-weight: 800; color: var(--orange); }
+        .offer-price small { font-size: 0.6rem; font-weight: 400; color: var(--gray-light); display: block; }
+
+        .offer-add-btn {
+            margin-top: 8px;
+            padding: 8px 16px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
         }
 
-        .offer-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-        }
+        .offer-add-btn:active { background: var(--green-dark); }
 
-        .offer-card .price {
-            font-size: 2rem;
-            font-weight: 900;
-            color: var(--primary);
-            margin: 10px 0;
-        }
-
-        .offer-card .price small {
-            font-size: 0.9rem;
-            font-weight: 400;
-            color: var(--text-light);
-        }
-
-        .offer-card .details {
-            font-size: 0.8rem;
-            color: var(--text-light);
-            margin-bottom: 15px;
-        }
-
-        .offer-card .btn {
-            width: 100%;
-            justify-content: center;
-            font-size: 0.8rem;
-            padding: 10px;
-        }
-
-        /* Menu Categories */
-        .category-scroll {
+        .category-filter {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             overflow-x: auto;
-            padding: 5px 0;
-            margin-bottom: 20px;
-            -webkit-overflow-scrolling: touch;
+            padding-bottom: 14px;
             scrollbar-width: none;
         }
+        .category-filter::-webkit-scrollbar { display: none; }
 
-        .category-scroll::-webkit-scrollbar {
-            display: none;
-        }
-
-        .category-pill {
+        .filter-chip {
             padding: 8px 16px;
-            background: var(--card);
-            border: 1px solid rgba(255,255,255,0.1);
             border-radius: 20px;
-            color: var(--text);
-            font-size: 0.8rem;
-            font-weight: 500;
-            white-space: nowrap;
+            font-size: 0.72rem;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--gray-light);
             cursor: pointer;
-            transition: all 0.3s;
+            white-space: nowrap;
             flex-shrink: 0;
         }
 
-        .category-pill.active {
-            background: var(--primary);
-            border-color: var(--primary);
+        .filter-chip.active {
+            background: var(--orange);
+            border-color: var(--orange);
             color: white;
         }
 
-        /* Menu Card */
-        .menu-card {
+        .menu-list { display: flex; flex-direction: column; gap: 8px; }
+
+        .menu-item {
             background: var(--card);
-            border-radius: 16px;
-            padding: 18px;
-            margin-bottom: 12px;
-            border: 1px solid rgba(255,255,255,0.08);
-            transition: all 0.3s;
-            cursor: pointer;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
         }
 
-        .menu-card:active {
-            transform: scale(0.98);
-            border-color: var(--primary);
-        }
-
-        .menu-card .menu-header {
+        .menu-item-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
 
-        .menu-card h4 {
-            font-size: 1rem;
-            color: var(--text);
+        .menu-item-name { font-size: 0.9rem; font-weight: 600; }
+
+        .menu-item-badge {
+            font-size: 0.6rem;
+            color: var(--yellow);
+            font-weight: 600;
+            margin-left: 8px;
         }
 
-        .menu-card .veg-icon {
-            font-size: 0.8rem;
-        }
-
-        .menu-card .description {
-            font-size: 0.75rem;
-            color: var(--text-light);
+        .menu-item-desc {
+            font-size: 0.7rem;
+            color: var(--gray-light);
             margin-bottom: 12px;
             line-height: 1.4;
         }
 
-        .menu-card .prices {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .menu-item-sizes { display: flex; gap: 6px; margin-bottom: 12px; }
 
-        .price-tag {
-            background: rgba(255,107,53,0.15);
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            color: var(--primary);
-            font-weight: 600;
-            text-align: center;
+        .size-option {
             flex: 1;
-            min-width: 70px;
-        }
-
-        .price-tag small {
-            display: block;
-            font-size: 0.6rem;
-            color: var(--text-light);
-            font-weight: 400;
-        }
-
-        /* Extras Grid */
-        .extras-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        .extra-card {
-            background: var(--card);
-            padding: 12px;
-            border-radius: 12px;
+            padding: 8px 4px;
             text-align: center;
-            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            font-size: 0.68rem;
+            border: 1px solid var(--border);
+            color: var(--gray-light);
+            cursor: pointer;
+            background: transparent;
+            transition: all 0.2s;
         }
 
-        .extra-card .extra-name {
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-bottom: 5px;
+        .size-option.selected {
+            border-color: var(--orange);
+            color: var(--orange);
+            background: rgba(255,107,53,0.08);
         }
 
-        .extra-card .extra-prices {
-            font-size: 0.7rem;
-            color: var(--primary);
-            font-weight: 600;
-        }
+        .size-option .size-label { font-weight: 600; color: var(--white); font-size: 0.7rem; }
+        .size-option .size-price { color: var(--orange); font-weight: 700; font-size: 0.75rem; }
 
-        /* Snacks */
-        .snack-card {
-            background: var(--card);
-            border-radius: 16px;
-            padding: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-
-        .snack-card .snack-info h4 {
-            font-size: 0.9rem;
-            margin-bottom: 3px;
-        }
-
-        .snack-card .snack-info p {
-            font-size: 0.7rem;
-            color: var(--text-light);
-        }
-
-        .snack-card .snack-price {
-            font-size: 1.1rem;
+        .menu-item-action {
+            width: 100%;
+            padding: 10px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 22px;
+            font-size: 0.8rem;
             font-weight: 700;
-            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.15s;
         }
 
-        /* Order Modal */
-        .order-modal {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: var(--darker);
-            border-radius: 25px 25px 0 0;
-            padding: 25px 20px;
-            z-index: 2000;
-            transform: translateY(100%);
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            max-height: 80vh;
-            overflow-y: auto;
-            box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
-        }
+        .menu-item-action:active { background: var(--green-dark); }
+        .menu-item-action.added { background: rgba(37,211,102,0.2); color: var(--green); }
 
-        .order-modal.active {
-            transform: translateY(0);
-        }
-
-        .modal-overlay {
+        .overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.6);
-            z-index: 1999;
+            background: rgba(0,0,0,0.7);
+            z-index: 200;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.3s;
         }
+        .overlay.open { opacity: 1; pointer-events: auto; }
 
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
+        .cart-drawer {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(100%);
+            width: 100%;
+            max-width: 680px;
+            max-height: 80vh;
+            background: var(--dark);
+            border-radius: 24px 24px 0 0;
+            z-index: 201;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+        }
+        .cart-drawer.open { transform: translateX(-50%) translateY(0); }
+
+        .cart-drag-handle {
+            width: 36px;
+            height: 5px;
+            background: #444;
+            border-radius: 3px;
+            margin: 12px auto 8px;
         }
 
-        .modal-handle {
-            width: 40px;
-            height: 4px;
-            background: rgba(255,255,255,0.3);
-            border-radius: 2px;
-            margin: 0 auto 20px;
+        .cart-header {
+            padding: 4px 20px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
         }
 
-        .order-item {
+        .cart-title { font-size: 1rem; font-weight: 700; }
+
+        .cart-clear-btn {
+            background: none;
+            border: none;
+            color: var(--red);
+            font-size: 0.72rem;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 15px;
+            transition: all 0.2s;
+        }
+
+        .cart-clear-btn:active { background: rgba(231,76,60,0.15); }
+
+        .cart-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 20px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .cart-empty { text-align: center; padding: 40px; color: var(--gray-light); }
+        .cart-empty-icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.5; }
+
+        .cart-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 12px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            gap: 12px;
         }
 
-        .order-item .remove-btn {
+        .cart-item-details h4 { font-size: 0.82rem; }
+        .cart-item-details .meta { font-size: 0.65rem; color: var(--gray-light); }
+
+        .cart-item-price { font-weight: 600; font-size: 0.8rem; color: var(--orange); white-space: nowrap; }
+        .cart-item-controls { display: flex; align-items: center; gap: 8px; }
+        .qty-control { display: flex; align-items: center; gap: 4px; }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: none;
+            color: var(--white);
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:active { background: var(--orange); border-color: var(--orange); }
+        .qty-value { font-weight: 600; font-size: 0.8rem; min-width: 20px; text-align: center; }
+
+        .remove-item-btn {
             background: none;
             border: none;
-            color: #ff4444;
-            font-size: 1.2rem;
+            color: #e74c3c;
             cursor: pointer;
-            padding: 5px;
+            font-size: 0.85rem;
         }
 
-        .quantity-control {
+        .cart-footer {
+            padding: 14px 20px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .cart-summary {
             display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .quantity-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 1px solid var(--primary);
-            background: transparent;
-            color: var(--primary);
-            font-size: 1rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Footer */
-        .footer {
-            background: var(--darker);
-            padding: 25px 15px 90px;
-            text-align: center;
-            border-top: 2px solid var(--primary);
-        }
-
-        .footer .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin: 20px 0;
-            flex-wrap: wrap;
-        }
-
-        .social-link {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 10px 18px;
-            border-radius: 25px;
-            text-decoration: none;
-            color: white;
-            font-size: 0.8rem;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
             font-weight: 600;
         }
 
-        .social-link.facebook { background: #1877f2; }
-        .social-link.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-        .social-link.tiktok { background: #000; border: 1px solid #fff; }
+        .cart-total-amount { font-size: 1.3rem; font-weight: 800; color: var(--orange); }
 
-        /* Toast Notification */
+        .cart-checkout-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cart-checkout-btn:active { background: var(--green-dark); }
+
         .toast {
             position: fixed;
-            bottom: 100px;
+            bottom: 120px;
             left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: var(--whatsapp);
-            color: white;
-            padding: 12px 24px;
+            transform: translateX(-50%) translateY(120px);
+            background: var(--card);
+            color: var(--white);
+            padding: 10px 20px;
             border-radius: 25px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            z-index: 3000;
+            font-size: 0.78rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            z-index: 300;
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
 
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 680px;
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+            padding: 8px 16px 12px;
+            display: flex;
+            gap: 8px;
+            z-index: 99;
         }
 
-        /* Responsive */
-        @media (min-width: 768px) {
-            .offers-scroll {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                overflow: visible;
-            }
-            .offer-card {
-                min-width: auto;
-            }
-            .extras-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-            .fab-container {
-                bottom: 30px;
-                right: 30px;
-            }
-            .bottom-nav {
-                display: none;
-            }
-            .footer {
-                padding-bottom: 30px;
-            }
-            .hero h1 {
-                font-size: 3rem;
-            }
+        .nav-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-decoration: none;
+        }
+
+        .nav-btn-secondary { background: transparent; color: var(--white); border: 1px solid var(--border); }
+        .nav-btn-primary { background: var(--green); color: white; flex: 2; }
+        .nav-btn:active { transform: scale(0.95); }
+
+        .site-footer {
+            text-align: center;
+            padding: 28px 16px 20px;
+            border-top: 1px solid var(--border);
+            margin-top: 8px;
+        }
+
+        .footer-logo { font-size: 1.1rem; font-weight: 800; color: var(--orange); }
+        .footer-logo span { color: var(--gray-light); font-size: 0.55rem; letter-spacing: 2px; display: block; }
+        .footer-phone { font-size: 1.2rem; font-weight: 700; color: var(--orange); text-decoration: none; }
+
+        .footer-social { display: flex; justify-content: center; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
+
+        .social-link {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 0.72rem;
+            padding: 7px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .social-link:active { border-color: var(--orange); color: var(--orange); }
+        .footer-note { font-size: 0.6rem; color: var(--gray); opacity: 0.7; }
+
+        @media (min-width: 600px) {
+            .hero h1 { font-size: 2.5rem; }
+            .offers-grid { grid-template-columns: 1fr 1fr; }
+            .offer-card.featured { grid-column: 1 / -1; }
+            .menu-list { display: grid; grid-template-columns: 1fr 1fr; }
         }
     </style>
 </head>
 <body>
     <!-- Toast Notification -->
-    <div class="toast" id="toast">Opening WhatsApp...</div>
+    <div class="toast" id="toast"></div>
+
+    <!-- Cart Overlay -->
+    <div class="overlay" id="cartOverlay"></div>
+
+    <!-- Cart Drawer -->
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-drag-handle"></div>
+        <div class="cart-header">
+            <h3 class="cart-title">🛒 Your Order</h3>
+            <button class="cart-clear-btn" id="clearCartBtn">Clear all</button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="cart-empty">
+                <div class="cart-empty-icon">🍕</div>
+                <p>Your cart is empty</p>
+                <p style="font-size:0.7rem;">Add items from the menu below</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter"></div>
+    </aside>
 
     <!-- Header -->
     <header class="header">
-        <nav class="nav-container">
-            <div class="logo">
-                UFO'S<span>PIZZA & CAFE</span>
+        <div class="header-inner">
+            <a href="#" class="logo-link">
+                <div class="logo-icon">🛸</div>
+                <div class="logo-text">UFO'S<span>Pizza & Cafe</span></div>
+            </a>
+            <div class="header-actions">
+                <a href="tel:9797621338" class="icon-btn">📞</a>
+                <button class="icon-btn" id="cartIconBtn">
+                    🛒
+                    <span class="badge" id="headerCartBadge">0</span>
+                </button>
             </div>
-            <div style="display:flex; gap:8px; align-items:center;">
-                <a href="https://www.instagram.com/ufos.pizza?igsh=N3U5bHJqaGUzczV5" target="_blank" style="color:#fff; font-size:1.2rem;">📷</a>
-                <a href="https://www.tiktok.com/@ufos.pizza?_r=1&_t=ZS-95pUHz5z6f7" target="_blank" style="color:#fff; font-size:1.2rem;">🎵</a>
-            </div>
-        </nav>
+        </div>
     </header>
 
-    <!-- Running Offer Banner -->
-    <div class="offer-banner">
-        <span>🔥</span>
-        <span class="marquee">8 VEG PIZZAS @ ₹999 | 8 NON-VEG PIZZAS @ ₹1399 | VEG 7" @ ₹149 | NON-VEG 7" @ ₹199 | PANEER 7" @ ₹199</span>
-        <span>🔥</span>
-    </div>
+    <!-- Main Content -->
+    <main class="main-container">
+        <section class="hero">
+            <div class="hero-badge">🍕 Fresh & Hot Pizzas</div>
+            <h1>Delicious <span class="highlight">Pizzas</span> Delivered Fast</h1>
+            <p class="hero-subtitle">Pre-order 30 minutes to 2 hours before your meal</p>
+        </section>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-badge">⭐ Pre-order 30 min - 2hr before ⭐</div>
-        <h1>Delicious <span class="highlight">Pizzas</span> Delivered to Your Door</h1>
-        <p>Fresh, Hot & Tasty Pizzas • Snacks • More</p>
-        <div class="hero-actions">
-            <a href="https://wa.me/919797621338?text=Hello%20UFO's%20Pizza!%20I%20want%20to%20place%20an%20order" target="_blank" class="btn btn-whatsapp" onclick="showToast()">
-                💬 Order via WhatsApp
-            </a>
-            <a href="tel:9797621338" class="btn btn-outline">
-                📞 Call Now
-            </a>
-        </div>
-    </section>
-
-    <!-- Offers Section -->
-    <section class="section">
-        <h2 class="section-title">🎉 Today's Special Offers</h2>
-        <div class="offers-scroll">
-            <div class="offer-card featured">
-                <div class="offer-emoji">🍕🍕🍕</div>
-                <h3>MEGA VEG COMBO</h3>
-                <div class="price">₹999 <small>/ 8 Pizzas</small></div>
-                <div class="details">Capsicum, Tomato & Onion Pizzas • 7 inch each</div>
-                <a href="https://wa.me/919797621338?text=I%20want%20the%20MEGA%20VEG%20COMBO%20(8%20Veg%20Pizzas%20@%20₹999)" target="_blank" class="btn btn-whatsapp" onclick="showToast()">
-                    💬 Order on WhatsApp
-                </a>
-            </div>
-            <div class="offer-card">
-                <div class="offer-emoji">🍗🍕🍗</div>
-                <h3>NON-VEG COMBO</h3>
-                <div class="price">₹1,399 <small>/ 8 Pizzas</small></div>
-                <div class="details">Non-Veg Pizzas Included • 7 inch each</div>
-                <a href="https://wa.me/919797621338?text=I%20want%20the%20NON-VEG%20COMBO%20(8%20Pizzas%20@%20₹1399)" target="_blank" class="btn btn-whatsapp" onclick="showToast()">
-                    💬 Order on WhatsApp
-                </a>
-            </div>
-            <div class="offer-card">
-                <div class="offer-emoji">💸</div>
-                <h3>INDIVIDUAL DEALS</h3>
-                <div class="price">From ₹149</div>
-                <div class="details">
-                    Veg 7" - ₹149<br>
-                    Non-Veg 7" - ₹199<br>
-                    Paneer 7" - ₹199
-                </div>
-                <a href="https://wa.me/919797621338?text=I'm%20interested%20in%20individual%20pizza%20deals" target="_blank" class="btn btn-whatsapp" onclick="showToast()">
-                    💬 Order on WhatsApp
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Menu Section -->
-    <section class="section" id="menu">
-        <h2 class="section-title">🍕 Our Menu</h2>
-        
-        <!-- Category Pills -->
-        <div class="category-scroll">
-            <button class="category-pill active" onclick="filterMenu('all')">All Pizzas</button>
-            <button class="category-pill" onclick="filterMenu('nonveg-simple')">Non-Veg Simple</button>
-            <button class="category-pill" onclick="filterMenu('nonveg-classic')">Non-Veg Classic</button>
-            <button class="category-pill" onclick="filterMenu('nonveg-special')">Non-Veg Special</button>
-            <button class="category-pill" onclick="filterMenu('veg-simple')">Veg Simple</button>
-            <button class="category-pill" onclick="filterMenu('veg-classic')">Veg Classic</button>
-            <button class="category-pill" onclick="filterMenu('veg-special')">Veg Special</button>
+        <div class="quick-info">
+            <div class="quick-info-item">📞 9797621338</div>
+            <div class="quick-info-item">🚚 Pathao Delivery</div>
+            <div class="quick-info-item">⭐ Fresh Daily</div>
+            <div class="quick-info-item">⏰ Pre-order 30min-2hr</div>
         </div>
 
-        <!-- Menu Items Container -->
-        <div id="menuContainer">
-            <!-- Non-Veg Simple -->
-            <div class="menu-card" data-category="nonveg-simple">
-                <div class="menu-header">
-                    <h4>🍗 CHICKEN DELIGHT</h4>
-                    <span class="veg-icon">🍖</span>
-                </div>
-                <div class="description">Onion & Chicken Tikka</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹220</div>
-                    <div class="price-tag">10"<br>₹499</div>
-                    <div class="price-tag">12"<br>₹599</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Chicken Delight', '220/499/599')">
-                    💬 Order via WhatsApp
-                </button>
+        <section class="section" id="offers">
+            <h2 class="section-title">🎉 Special Offers</h2>
+            <div class="offers-grid">
+                <article class="offer-card featured">
+                    <div class="offer-info">
+                        <span class="offer-tag">BEST VALUE</span>
+                        <h3>Veg Combo</h3>
+                        <p>8 Pizzas · Capsicum, Tomato & Onion · 7"</p>
+                    </div>
+                    <div class="offer-price-section">
+                        <div class="offer-price">₹999<small>one-time</small></div>
+                        <button class="offer-add-btn add-offer-btn" data-name="Veg Combo (8 Pizzas)" data-price="999">+ Add</button>
+                    </div>
+                </article>
+                <article class="offer-card">
+                    <div class="offer-info">
+                        <h3>Non-Veg Combo</h3>
+                        <p>8 Pizzas · Non-veg options · 7"</p>
+                    </div>
+                    <div class="offer-price-section">
+                        <div class="offer-price">₹1,399<small>one-time</small></div>
+                        <button class="offer-add-btn add-offer-btn" data-name="Non-Veg Combo (8 Pizzas)" data-price="1399">+ Add</button>
+                    </div>
+                </article>
+                <article class="offer-card">
+                    <div class="offer-info">
+                        <h3>Individual Deals</h3>
+                        <p>Veg ₹149 · Non-Veg ₹199 · Paneer ₹199</p>
+                    </div>
+                    <div class="offer-price-section">
+                        <div class="offer-price">₹149<small>starting from</small></div>
+                        <a href="#menu" class="offer-add-btn" style="background:var(--orange);" id="viewMenuBtn">View Menu</a>
+                    </div>
+                </article>
             </div>
+        </section>
 
-            <div class="menu-card" data-category="nonveg-simple">
-                <div class="menu-header">
-                    <h4>🍗 CHICAGO BBQ</h4>
-                    <span class="veg-icon">🍖</span>
-                </div>
-                <div class="description">Onion, Capsicum & BBQ Chicken</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹220</div>
-                    <div class="price-tag">10"<br>₹499</div>
-                    <div class="price-tag">12"<br>₹599</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Chicago BBQ', '220/499/599')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
+        <section class="section" id="menu">
+            <h2 class="section-title">🍕 Full Menu</h2>
+            <nav class="category-filter" id="categoryFilter">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="nonveg">🍗 Non-Veg</button>
+                <button class="filter-chip" data-filter="veg">🧀 Veg</button>
+                <button class="filter-chip" data-filter="bestseller">⭐ Bestsellers</button>
+            </nav>
+            <div class="menu-list" id="menuList"></div>
+        </section>
 
-            <!-- Non-Veg Classic -->
-            <div class="menu-card" data-category="nonveg-classic">
-                <div class="menu-header">
-                    <h4>🌶️ HOT TANDOORI</h4>
-                    <span class="veg-icon">🍖</span>
-                </div>
-                <div class="description">Chicken Tikka, Chicken Seekh, Jalapenos & Red Paprika</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹290</div>
-                    <div class="price-tag">10"<br>₹699</div>
-                    <div class="price-tag">12"<br>₹799</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Hot Tandoori', '290/699/799')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
+        <footer class="site-footer">
+            <div class="footer-logo">UFO'S<span>Pizza & Cafe</span></div>
+            <p style="color:var(--gray-light); font-size:0.75rem;">Thank you for choosing us! ❤️</p>
+            <a href="tel:9797621338" class="footer-phone">📞 9797621338</a>
+            <nav class="footer-social">
+                <a href="https://wa.me/919797621338" target="_blank" rel="noopener" class="social-link">💬 WhatsApp</a>
+                <a href="https://www.instagram.com/ufos.pizza?igsh=N3U5bHJqaGUzczV5" target="_blank" rel="noopener" class="social-link">📷 Instagram</a>
+                <a href="https://www.tiktok.com/@ufos.pizza?_r=1&_t=ZS-95pUHz5z6f7" target="_blank" rel="noopener" class="social-link">🎵 TikTok</a>
+                <a href="https://www.facebook.com/share/p/1FQWUb6wzR/" target="_blank" rel="noopener" class="social-link">📘 Facebook</a>
+            </nav>
+            <p class="footer-note">Follow Instagram & TikTok for exclusive offers</p>
+            <p class="footer-note">© 2024 UFO's Pizza & Cafe. All rights reserved.</p>
+        </footer>
+    </main>
 
-            <div class="menu-card" data-category="nonveg-classic">
-                <div class="menu-header">
-                    <h4>❤️ CHICKEN LOVER</h4>
-                    <span class="veg-icon">🍖</span>
-                </div>
-                <div class="description">Chicken Tikka, BBQ Chicken, Smoked Chicken</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹290</div>
-                    <div class="price-tag">10"<br>₹699</div>
-                    <div class="price-tag">12"<br>₹799</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Chicken Lover', '290/699/799')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <div class="menu-card" data-category="nonveg-classic">
-                <div class="menu-header">
-                    <h4>🔥 CHICKEN TANDOORI</h4>
-                    <span class="veg-icon">🍖</span>
-                </div>
-                <div class="description">Chicken Tikka, Onions, Chicken Seekh, Red Paprika & Tandoori Sauce</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹290</div>
-                    <div class="price-tag">10"<br>₹699</div>
-                    <div class="price-tag">12"<br>₹799</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Chicken Tandoori', '290/699/799')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <!-- Non-Veg Special -->
-            <div class="menu-card" data-category="nonveg-special">
-                <div class="menu-header">
-                    <h4>🥩 MEAT ZAA</h4>
-                    <span class="veg-icon">🍖</span>
-                </div>
-                <div class="description">Chicken Tikka, Mutton Seekh, Jalapenos & Red Paprika</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹350</div>
-                    <div class="price-tag">10"<br>₹699</div>
-                    <div class="price-tag">12"<br>₹999</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Meat Zaa', '350/699/999')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <div class="menu-card" data-category="nonveg-special">
-                <div class="menu-header">
-                    <h4>🇮🇹 ITALY STREET</h4>
-                    <span class="veg-icon">🍖</span>
-                </div>
-                <div class="description">Capsicum, Chicken Tikka, Chicken Salami, BBQ Chicken & Jalapeno Sauce</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹350</div>
-                    <div class="price-tag">10"<br>₹699</div>
-                    <div class="price-tag">12"<br>₹999</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Italy Street', '350/699/999')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <div class="menu-card" data-category="nonveg-special">
-                <div class="menu-header">
-                    <h4>🔥 FIRE OF CHICKEN</h4>
-                    <span class="veg-icon">🍖</span>
-                </div>
-                <div class="description">Chilli Garlic Sauce, Onion, Capsicum, Jalapeno, Chicken Tikka, Chicken Seekh & BBQ Chicken</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹350</div>
-                    <div class="price-tag">10"<br>₹699</div>
-                    <div class="price-tag">12"<br>₹999</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Fire of Chicken', '350/699/999')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <div class="menu-card" data-category="nonveg-special">
-                <div class="menu-header">
-                    <h4>🧀 CHEEZY CHICKEN</h4>
-                    <span class="veg-icon">🍖</span>
-                </div>
-                <div class="description">Liquid Cheese, Onion, Olives, BBQ Chicken, Chicken Salami & Smoked Chicken</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹350</div>
-                    <div class="price-tag">10"<br>₹699</div>
-                    <div class="price-tag">12"<br>₹999</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Cheezy Chicken', '350/699/999')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <div class="menu-card" data-category="nonveg-special">
-                <div class="menu-header">
-                    <h4>🌶️ PERI PERI CHICKEN</h4>
-                    <span class="veg-icon">🍖</span>
-                </div>
-                <div class="description">Peri Peri Sauce, Onion, Olives, BBQ Chicken, Chicken Salami, Chicken Seekh & Chicken Tikka</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹350</div>
-                    <div class="price-tag">10"<br>₹699</div>
-                    <div class="price-tag">12"<br>₹999</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Peri Peri Chicken', '350/699/999')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <!-- Veg Simple -->
-            <div class="menu-card" data-category="veg-simple">
-                <div class="menu-header">
-                    <h4>🧀 MARGHERITA</h4>
-                    <span class="veg-icon">🟢</span>
-                </div>
-                <div class="description">Only Cheese</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹180</div>
-                    <div class="price-tag">10"<br>₹390</div>
-                    <div class="price-tag">12"<br>₹499</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Margherita', '180/390/499')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <div class="menu-card" data-category="veg-simple">
-                <div class="menu-header">
-                    <h4>🌽 GOLDEN GATE</h4>
-                    <span class="veg-icon">🟢</span>
-                </div>
-                <div class="description">Onion & Golden Corn</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹180</div>
-                    <div class="price-tag">10"<br>₹390</div>
-                    <div class="price-tag">12"<br>₹499</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Golden Gate', '180/390/499')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <!-- Veg Classic -->
-            <div class="menu-card" data-category="veg-classic">
-                <div class="menu-header">
-                    <h4>🧀 PANEER FILLING</h4>
-                    <span class="veg-icon">🟢</span>
-                </div>
-                <div class="description">Paneer, Tomato, Capsicum & Sweet Corn</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹210</div>
-                    <div class="price-tag">10"<br>₹449</div>
-                    <div class="price-tag">12"<br>₹699</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Paneer Filling', '210/449/699')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <div class="menu-card" data-category="veg-classic">
-                <div class="menu-header">
-                    <h4>🌶️ BURN TO SPICE</h4>
-                    <span class="veg-icon">🟢</span>
-                </div>
-                <div class="description">Chilli Garlic Sauce, Capsicum, Jalapeños, Olives & Mushroom</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹210</div>
-                    <div class="price-tag">10"<br>₹449</div>
-                    <div class="price-tag">12"<br>₹699</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Burn to Spice', '210/449/699')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <div class="menu-card" data-category="veg-classic">
-                <div class="menu-header">
-                    <h4>🥬 FRESH GARDEN</h4>
-                    <span class="veg-icon">🟢</span>
-                </div>
-                <div class="description">Onion, Capsicum, Tomato & Mushroom</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹210</div>
-                    <div class="price-tag">10"<br>₹449</div>
-                    <div class="price-tag">12"<br>₹699</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Fresh Garden', '210/449/699')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <!-- Veg Special -->
-            <div class="menu-card" data-category="veg-special">
-                <div class="menu-header">
-                    <h4>🇨🇦 TORONTO RETREAT</h4>
-                    <span class="veg-icon">🟢</span>
-                </div>
-                <div class="description">Capsicum, Tomato, Paneer, Red Paprika & Black Olives</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹290</div>
-                    <div class="price-tag">10"<br>₹599</div>
-                    <div class="price-tag">12"<br>₹799</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Toronto Retreat', '290/599/799')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <div class="menu-card" data-category="veg-special">
-                <div class="menu-header">
-                    <h4>🌶️ SPICE IT UP</h4>
-                    <span class="veg-icon">🟢</span>
-                </div>
-                <div class="description">Chilli Garlic Sauce, Onion, Paneer, Olives, Mushroom & Jalapeños</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹290</div>
-                    <div class="price-tag">10"<br>₹599</div>
-                    <div class="price-tag">12"<br>₹799</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Spice It Up', '290/599/799')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <div class="menu-card" data-category="veg-special">
-                <div class="menu-header">
-                    <h4>🧀 CHEEZY GARDEN</h4>
-                    <span class="veg-icon">🟢</span>
-                </div>
-                <div class="description">Liquid Cheese, Onion, Capsicum, Paneer, Sweet Corn & Olives</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹290</div>
-                    <div class="price-tag">10"<br>₹599</div>
-                    <div class="price-tag">12"<br>₹799</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Cheezy Garden', '290/599/799')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-
-            <div class="menu-card" data-category="veg-special">
-                <div class="menu-header">
-                    <h4>🌶️ PERI PERI VEG</h4>
-                    <span class="veg-icon">🟢</span>
-                </div>
-                <div class="description">Peri Peri Sauce, Onion, Paneer, Mushroom & Red Paprika</div>
-                <div class="prices">
-                    <div class="price-tag">7"<br>₹290</div>
-                    <div class="price-tag">10"<br>₹599</div>
-                    <div class="price-tag">12"<br>₹799</div>
-                </div>
-                <button class="btn btn-whatsapp" style="width:100%; margin-top:10px; font-size:0.75rem; padding:8px;" 
-                    onclick="orderItem('Peri Peri Veg', '290/599/799')">
-                    💬 Order via WhatsApp
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Add-ons Section -->
-    <section class="section">
-        <h2 class="section-title">➕ Add Extra Toppings</h2>
-        <div class="extras-grid">
-            <div class="extra-card">
-                <div class="extra-name">🧀 Cheese Burst Crust</div>
-                <div class="extra-prices">7" ₹150 | 10" ₹250 | 12" ₹350</div>
-            </div>
-            <div class="extra-card">
-                <div class="extra-name">🧀 Extra Cheese</div>
-                <div class="extra-prices">7" ₹80 | 10" ₹150 | 12" ₹200</div>
-            </div>
-            <div class="extra-card">
-                <div class="extra-name">🥬 Veg Toppings</div>
-                <div class="extra-prices">7" ₹30 | 10" ₹50 | 12" ₹100</div>
-            </div>
-            <div class="extra-card">
-                <div class="extra-name">🍗 Non-Veg Topping</div>
-                <div class="extra-prices">7" ₹60 | 10" ₹100 | 12" ₹200</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Snacks Section -->
-    <section class="section">
-        <h2 class="section-title">🍟 Snacks & More</h2>
-        
-        <h4 style="color:var(--primary); margin-bottom:12px;">🧄 Garlic Breads</h4>
-        <div class="snack-card">
-            <div class="snack-info">
-                <h4>Plain Garlic Bread</h4>
-                <p>4 Pieces</p>
-            </div>
-            <div class="snack-price">₹80</div>
-        </div>
-        <div class="snack-card">
-            <div class="snack-info">
-                <h4>Cheese Garlic Bread</h4>
-                <p>4 Pieces</p>
-            </div>
-            <div class="snack-price">₹120</div>
-        </div>
-        <div class="snack-card">
-            <div class="snack-info">
-                <h4>Supreme Garlic Bread</h4>
-                <p>Onion, Sweet Corn, Jalapenos & Cheese</p>
-            </div>
-            <div class="snack-price">₹130</div>
-        </div>
-        <div class="snack-card">
-            <div class="snack-info">
-                <h4>Stuffed Veg Cheese Garlic Bread Sticks</h4>
-            </div>
-            <div class="snack-price">₹150</div>
-        </div>
-
-        <h4 style="color:var(--primary); margin:20px 0 12px;">🍟 Fries</h4>
-        <div class="snack-card">
-            <div class="snack-info"><h4>French Fries</h4></div>
-            <div class="snack-price">₹120</div>
-        </div>
-        <div class="snack-card">
-            <div class="snack-info"><h4>Peri Peri Fries</h4></div>
-            <div class="snack-price">₹200</div>
-        </div>
-        <div class="snack-card">
-            <div class="snack-info"><h4>Potato Wedges</h4></div>
-            <div class="snack-price">₹220</div>
-        </div>
-        <div class="snack-card">
-            <div class="snack-info"><h4>Chicken Nuggets</h4><p>10 Pieces</p></div>
-            <div class="snack-price">₹300</div>
-        </div>
-
-        <h4 style="color:var(--primary); margin:20px 0 12px;">🥞 Coming Soon</h4>
-        <div class="snack-card" style="border: 2px dashed rgba(255,107,53,0.3);">
-            <div class="snack-info">
-                <h4>Pancakes & Waffles</h4>
-                <p>Classic • Banana • Nutella • Fruit</p>
-            </div>
-            <div class="snack-price">Soon</div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="logo" style="font-size:1.5rem; margin-bottom:10px;">UFO'S<span>PIZZA & CAFE</span></div>
-        <p style="color:var(--text-light); font-size:0.85rem;">Thank you for choosing UFO's Pizza!</p>
-        <p style="color:var(--primary); font-size:1.2rem; font-weight:700; margin:10px 0;">📞 9797621338</p>
-        <p style="color:var(--text-light); font-size:0.75rem;">⏰ Pre-order: 30 min to 2 hours before</p>
-        <p style="color:var(--text-light); font-size:0.75rem;">🚚 Delivery as per Pathao fare</p>
-
-        <div class="social-links">
-            <a href="https://wa.me/919797621338?text=Hello%20UFO's%20Pizza!" target="_blank" class="social-link" style="background:#25D366;">
-                💬 WhatsApp
-            </a>
-            <a href="https://www.facebook.com/share/p/1FQWUb6wzR/" target="_blank" class="social-link facebook">
-                📘 Facebook
-            </a>
-            <a href="https://www.instagram.com/ufos.pizza?igsh=N3U5bHJqaGUzczV5" target="_blank" class="social-link instagram">
-                📷 Instagram
-            </a>
-            <a href="https://www.tiktok.com/@ufos.pizza?_r=1&_t=ZS-95pUHz5z6f7" target="_blank" class="social-link tiktok">
-                🎵 TikTok
-            </a>
-        </div>
-        <p style="color:var(--primary); font-size:0.7rem; margin-top:10px;">⭐ Following Instagram & TikTok is mandatory for offers ⭐</p>
-    </footer>
-
-    <!-- Floating Action Buttons -->
-    <div class="fab-container">
-        <a href="https://wa.me/919797621338?text=Hello%20UFO's%20Pizza!%20I%20want%20to%20place%20an%20order" target="_blank" class="fab fab-whatsapp" onclick="showToast()">
-            💬
-            <span class="fab-label">Order on WhatsApp</span>
-        </a>
-        <a href="tel:9797621338" class="fab fab-call">
-            📞
-            <span class="fab-label">Call Now</span>
-        </a>
-    </div>
-
-    <!-- Bottom Navigation (Mobile) -->
+    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-        <a href="#offers" class="bottom-nav-item active">
-            <span class="nav-icon">🏷️</span>Offers
-        </a>
-        <a href="#menu" class="bottom-nav-item">
-            <span class="nav-icon">🍕</span>Menu
-        </a>
-        <a href="https://wa.me/919797621338?text=Hello%20UFO's%20Pizza!%20I%20want%20to%20place%20an%20order" target="_blank" class="bottom-nav-item" style="color:#25D366;" onclick="showToast()">
-            <span class="nav-icon">💬</span>WhatsApp
-        </a>
-        <a href="tel:9797621338" class="bottom-nav-item" style="color:#4CAF50;">
-            <span class="nav-icon">📞</span>Call
-        </a>
-        <a href="#snacks" class="bottom-nav-item">
-            <span class="nav-icon">🍟</span>Snacks
-        </a>
+        <a href="tel:9797621338" class="nav-btn nav-btn-secondary">📞 Call</a>
+        <button class="nav-btn nav-btn-secondary" id="bottomCartBtn">
+            🛒 <span id="bottomCartCount">0</span>
+        </button>
+        <button class="nav-btn nav-btn-primary" id="orderNowBtn">💬 Order Now</button>
     </nav>
 
     <script>
-        // Show toast notification
-        function showToast() {
-            const toast = document.getElementById('toast');
+        'use strict';
+
+        // ============ DATA ============
+        var MENU_DATA = [
+            { id: 1, name: 'Chicken Delight', desc: 'Onion & Chicken Tikka', sizes: [{s:'7"',p:220},{s:'10"',p:499},{s:'12"',p:599}], cat: 'nonveg', best: false },
+            { id: 2, name: 'Chicago BBQ', desc: 'Onion, Capsicum & BBQ Chicken', sizes: [{s:'7"',p:220},{s:'10"',p:499},{s:'12"',p:599}], cat: 'nonveg', best: false },
+            { id: 3, name: 'Hot Tandoori', desc: 'Chicken Tikka, Seekh, Jalapenos & Paprika', sizes: [{s:'7"',p:290},{s:'10"',p:699},{s:'12"',p:799}], cat: 'nonveg', best: true },
+            { id: 4, name: 'Chicken Lover', desc: 'Chicken Tikka, BBQ Chicken, Smoked Chicken', sizes: [{s:'7"',p:290},{s:'10"',p:699},{s:'12"',p:799}], cat: 'nonveg', best: false },
+            { id: 5, name: 'Chicken Tandoori', desc: 'Chicken Tikka, Onions, Seekh, Paprika & Tandoori Sauce', sizes: [{s:'7"',p:290},{s:'10"',p:699},{s:'12"',p:799}], cat: 'nonveg', best: false },
+            { id: 6, name: 'Meat Zaa', desc: 'Chicken Tikka, Mutton Seekh, Jalapenos & Paprika', sizes: [{s:'7"',p:350},{s:'10"',p:699},{s:'12"',p:999}], cat: 'nonveg', best: true },
+            { id: 7, name: 'Italy Street', desc: 'Capsicum, Chicken Tikka, Salami, BBQ Chicken & Jalapeno Sauce', sizes: [{s:'7"',p:350},{s:'10"',p:699},{s:'12"',p:999}], cat: 'nonveg', best: false },
+            { id: 8, name: 'Fire of Chicken', desc: 'Chilli Garlic, Onion, Capsicum, Jalapeno, Tikka, Seekh & BBQ', sizes: [{s:'7"',p:350},{s:'10"',p:699},{s:'12"',p:999}], cat: 'nonveg', best: false },
+            { id: 9, name: 'Cheezy Chicken', desc: 'Liquid Cheese, Onion, Olives, BBQ Chicken, Salami & Smoked', sizes: [{s:'7"',p:350},{s:'10"',p:699},{s:'12"',p:999}], cat: 'nonveg', best: true },
+            { id: 10, name: 'Peri Peri Chicken', desc: 'Peri Peri Sauce, Onion, Olives, BBQ, Salami, Seekh & Tikka', sizes: [{s:'7"',p:350},{s:'10"',p:699},{s:'12"',p:999}], cat: 'nonveg', best: false },
+            { id: 11, name: 'Margherita', desc: 'Only Cheese - Classic Favorite', sizes: [{s:'7"',p:180},{s:'10"',p:390},{s:'12"',p:499}], cat: 'veg', best: true },
+            { id: 12, name: 'Golden Gate', desc: 'Onion & Golden Corn', sizes: [{s:'7"',p:180},{s:'10"',p:390},{s:'12"',p:499}], cat: 'veg', best: false },
+            { id: 13, name: 'Paneer Filling', desc: 'Paneer, Tomato, Capsicum & Sweet Corn', sizes: [{s:'7"',p:210},{s:'10"',p:449},{s:'12"',p:699}], cat: 'veg', best: true },
+            { id: 14, name: 'Burn to Spice', desc: 'Chilli Garlic, Capsicum, Jalapeños, Olives & Mushroom', sizes: [{s:'7"',p:210},{s:'10"',p:449},{s:'12"',p:699}], cat: 'veg', best: false },
+            { id: 15, name: 'Fresh Garden', desc: 'Onion, Capsicum, Tomato & Mushroom', sizes: [{s:'7"',p:210},{s:'10"',p:449},{s:'12"',p:699}], cat: 'veg', best: false },
+            { id: 16, name: 'Toronto Retreat', desc: 'Capsicum, Tomato, Paneer, Paprika & Black Olives', sizes: [{s:'7"',p:290},{s:'10"',p:599},{s:'12"',p:799}], cat: 'veg', best: false },
+            { id: 17, name: 'Spice It Up', desc: 'Chilli Garlic, Onion, Paneer, Olives, Mushroom & Jalapeños', sizes: [{s:'7"',p:290},{s:'10"',p:599},{s:'12"',p:799}], cat: 'veg', best: false },
+            { id: 18, name: 'Cheezy Garden', desc: 'Liquid Cheese, Onion, Capsicum, Paneer, Sweet Corn & Olives', sizes: [{s:'7"',p:290},{s:'10"',p:599},{s:'12"',p:799}], cat: 'veg', best: false },
+            { id: 19, name: 'Peri Peri Veg', desc: 'Peri Peri Sauce, Onion, Paneer, Mushroom & Paprika', sizes: [{s:'7"',p:290},{s:'10"',p:599},{s:'12"',p:799}], cat: 'veg', best: true }
+        ];
+
+        // ============ STATE ============
+        var cart = JSON.parse(localStorage.getItem('ufosCartV4')) || [];
+        var selectedSizes = {};
+        var buttonTimers = {};
+        var toastTimer = null;
+
+        function saveCart() {
+            localStorage.setItem('ufosCartV4', JSON.stringify(cart));
+            refreshCartUI();
+        }
+
+        // ============ CART FUNCTIONS ============
+        function addToCart(name, price, size, btnElement) {
+            if (selectedSizes[name]) {
+                price = selectedSizes[name].price;
+                size = selectedSizes[name].size;
+            }
+
+            var existing = cart.find(function(item) {
+                return item.name === name && item.size === size;
+            });
+
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ name: name, price: price, size: size, quantity: 1 });
+            }
+
+            saveCart();
+
+            // Button animation - show "Added!" for 1 second
+            if (btnElement) {
+                var originalText = btnElement.textContent;
+                btnElement.textContent = '✓ Added!';
+                btnElement.classList.add('added');
+
+                var timerKey = name + '_' + size;
+                if (buttonTimers[timerKey]) {
+                    clearTimeout(buttonTimers[timerKey]);
+                }
+
+                buttonTimers[timerKey] = setTimeout(function() {
+                    btnElement.textContent = originalText;
+                    btnElement.classList.remove('added');
+                }, 1000);
+            }
+
+            showToast(name + ' added to cart ✓');
+        }
+
+        function addOfferToCart(name, price) {
+            var existing = cart.find(function(item) {
+                return item.name === name;
+            });
+
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ name: name, price: price, size: '7 inch (8 Pizzas)', quantity: 1 });
+            }
+
+            saveCart();
+            showToast(name + ' added to cart ✓');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+        }
+
+        function updateCartQty(index, delta) {
+            if (cart[index].quantity + delta <= 0) {
+                removeFromCart(index);
+                return;
+            }
+            cart[index].quantity += delta;
+            saveCart();
+        }
+
+        function clearCart() {
+            if (cart.length === 0) {
+                showToast('Cart is already empty');
+                return;
+            }
+            cart = [];
+            saveCart();
+            closeCart();
+            showToast('Cart cleared ✓');
+        }
+
+        function getCartTotal() {
+            return cart.reduce(function(total, item) {
+                return total + (item.price * item.quantity);
+            }, 0);
+        }
+
+        function getCartCount() {
+            return cart.reduce(function(total, item) {
+                return total + item.quantity;
+            }, 0);
+        }
+
+        // ============ UI UPDATES ============
+        function refreshCartUI() {
+            updateBadges();
+            renderCartDrawer();
+        }
+
+        function updateBadges() {
+            var count = getCartCount();
+            var headerBadge = document.getElementById('headerCartBadge');
+            var bottomCount = document.getElementById('bottomCartCount');
+
+            headerBadge.textContent = count;
+            if (count > 0) {
+                headerBadge.classList.add('show');
+            } else {
+                headerBadge.classList.remove('show');
+            }
+            bottomCount.textContent = count;
+        }
+
+        function renderCartDrawer() {
+            var body = document.getElementById('cartBody');
+            var footer = document.getElementById('cartFooter');
+            var count = getCartCount();
+            var total = getCartTotal();
+
+            if (cart.length === 0) {
+                body.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🍕</div><p>Your cart is empty</p><p style="font-size:0.7rem;">Add items from the menu below</p></div>';
+                footer.innerHTML = '';
+            } else {
+                var html = '';
+                for (var i = 0; i < cart.length; i++) {
+                    var item = cart[i];
+                    html += '<div class="cart-item">' +
+                        '<div class="cart-item-details">' +
+                        '<h4>' + item.name + '</h4>' +
+                        '<span class="meta">' + item.size + ' · ₹' + item.price + ' × ' + item.quantity + '</span>' +
+                        '</div>' +
+                        '<div class="cart-item-controls">' +
+                        '<div class="qty-control">' +
+                        '<button class="qty-btn" data-action="decrease" data-index="' + i + '">−</button>' +
+                        '<span class="qty-value">' + item.quantity + '</span>' +
+                        '<button class="qty-btn" data-action="increase" data-index="' + i + '">+</button>' +
+                        '</div>' +
+                        '<span class="cart-item-price">₹' + (item.price * item.quantity) + '</span>' +
+                        '<button class="remove-item-btn" data-action="remove" data-index="' + i + '">✕</button>' +
+                        '</div>' +
+                        '</div>';
+                }
+                body.innerHTML = html;
+                footer.innerHTML = '<div class="cart-summary">' +
+                    '<span>Total (' + count + ' items)</span>' +
+                    '<span class="cart-total-amount">₹' + total + '</span>' +
+                    '</div>' +
+                    '<button class="cart-checkout-btn" id="checkoutBtn">💬 Order Now via WhatsApp</button>';
+
+                attachCartItemEvents();
+            }
+        }
+
+        function attachCartItemEvents() {
+            var qtyBtns = document.querySelectorAll('#cartBody .qty-btn');
+            qtyBtns.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var action = this.getAttribute('data-action');
+                    var index = parseInt(this.getAttribute('data-index'));
+                    if (action === 'increase') {
+                        updateCartQty(index, 1);
+                    } else if (action === 'decrease') {
+                        updateCartQty(index, -1);
+                    }
+                });
+            });
+
+            var removeBtns = document.querySelectorAll('#cartBody .remove-item-btn');
+            removeBtns.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var index = parseInt(this.getAttribute('data-index'));
+                    removeFromCart(index);
+                });
+            });
+
+            var checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', checkoutWhatsApp);
+            }
+        }
+
+        // ============ CART DRAWER ============
+        function openCart() {
+            renderCartDrawer();
+            document.getElementById('cartDrawer').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cartDrawer').classList.remove('open');
+            document.getElementById('cartOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // ============ CHECKOUT ============
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Add items to your cart first!');
+                return;
+            }
+
+            var msg = '🛒 *New Order - UFO\'s Pizza*%0A%0A';
+            cart.forEach(function(item, i) {
+                msg += (i + 1) + '. ' + item.name + '%0A';
+                msg += '   📏 ' + item.size + ' × ' + item.quantity + ' = ₹' + (item.price * item.quantity) + '%0A%0A';
+            });
+            msg += '%0A💰 *Total: ₹' + getCartTotal() + '*%0A';
+            msg += '📦 *Items: ' + getCartCount() + '*%0A%0A';
+            msg += '📍 Delivery via Pathao%0A';
+            msg += '⏰ Pre-order: 30min-2hr before%0A%0A';
+            msg += '✅ Please confirm and share delivery time.%0A🙏 Thank you!';
+
+            window.open('https://wa.me/919797621338?text=' + msg, '_blank');
+            showToast('Opening WhatsApp...');
+        }
+
+        // ============ TOAST ============
+        function showToast(message) {
+            var toast = document.getElementById('toast');
+            
+            // Clear any existing timer
+            if (toastTimer) {
+                clearTimeout(toastTimer);
+                toastTimer = null;
+            }
+            
+            // Reset animation
+            toast.classList.remove('show');
+            
+            // Force reflow to restart animation
+            void toast.offsetWidth;
+            
+            // Show toast
+            toast.textContent = message;
             toast.classList.add('show');
-            setTimeout(() => {
+            
+            // Hide after exactly 2 seconds
+            toastTimer = setTimeout(function() {
                 toast.classList.remove('show');
+                toastTimer = null;
             }, 2000);
         }
 
-        // Filter menu items
+        // ============ MENU FILTER ============
         function filterMenu(category) {
-            // Update active pill
-            document.querySelectorAll('.category-pill').forEach(pill => {
-                pill.classList.remove('active');
+            var chips = document.querySelectorAll('#categoryFilter .filter-chip');
+            chips.forEach(function(chip) {
+                chip.classList.remove('active');
+                if (chip.getAttribute('data-filter') === category) {
+                    chip.classList.add('active');
+                }
             });
-            event.target.classList.add('active');
 
-            // Filter menu cards
-            const cards = document.querySelectorAll('#menuContainer .menu-card');
-            cards.forEach(card => {
-                if (category === 'all' || card.dataset.category === category) {
-                    card.style.display = 'block';
-                    card.style.animation = 'fadeIn 0.4s ease';
+            var items = document.querySelectorAll('#menuList .menu-item');
+            items.forEach(function(item) {
+                if (category === 'all') {
+                    item.style.display = '';
+                } else if (category === 'bestseller') {
+                    item.style.display = item.getAttribute('data-best') === 'true' ? '' : 'none';
                 } else {
-                    card.style.display = 'none';
+                    item.style.display = item.getAttribute('data-cat') === category ? '' : 'none';
                 }
             });
         }
 
-        // Order individual item via WhatsApp
-        function orderItem(itemName, prices) {
-            const message = encodeURIComponent(`Hi UFO's Pizza! I'd like to order:\n\n🍕 ${itemName}\n💰 Prices: ₹${prices}\n\nPlease let me know the delivery time!`);
-            window.open(`https://wa.me/919797621338?text=${message}`, '_blank');
-            showToast();
+        // ============ SIZE SELECTION ============
+        function selectSize(btnElement, itemName, price, size) {
+            var parent = btnElement.parentElement;
+            var allSizes = parent.querySelectorAll('.size-option');
+            allSizes.forEach(function(s) { s.classList.remove('selected'); });
+            btnElement.classList.add('selected');
+            selectedSizes[itemName] = { price: price, size: size };
         }
 
-        // Bottom nav active state
-        document.querySelectorAll('.bottom-nav-item').forEach(item => {
-            item.addEventListener('click', function() {
-                document.querySelectorAll('.bottom-nav-item').forEach(i => i.classList.remove('active'));
-                this.classList.add('active');
-            });
-        });
+        // ============ RENDER MENU ============
+        function renderMenu() {
+            var container = document.getElementById('menuList');
+            var html = '';
 
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                e.preventDefault();
-                const target = document.querySelector(targetId);
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            MENU_DATA.forEach(function(item) {
+                var defaultSize = item.sizes[0];
+                html += '<div class="menu-item" data-cat="' + item.cat + '" data-best="' + item.best + '">';
+                html += '<div class="menu-item-header">';
+                html += '<h3 class="menu-item-name">' + item.name + '</h3>';
+                if (item.best) {
+                    html += '<span class="menu-item-badge">★ Popular</span>';
                 }
+                html += '</div>';
+                html += '<p class="menu-item-desc">' + item.desc + '</p>';
+                html += '<div class="menu-item-sizes">';
+
+                item.sizes.forEach(function(s, idx) {
+                    html += '<button class="size-option' + (idx === 0 ? ' selected' : '') + '" ' +
+                        'data-item-name="' + item.name + '" ' +
+                        'data-price="' + s.p + '" ' +
+                        'data-size="' + s.s + '">' +
+                        '<span class="size-label">' + s.s + '</span>' +
+                        '<span class="size-price">₹' + s.p + '</span>' +
+                        '</button>';
+                });
+
+                html += '</div>';
+                html += '<button class="menu-item-action" ' +
+                    'data-item-name="' + item.name + '" ' +
+                    'data-default-price="' + defaultSize.p + '" ' +
+                    'data-default-size="' + defaultSize.s + '">' +
+                    '🛒 Add to Cart</button>';
+                html += '</div>';
             });
-        });
 
-        // Intersection Observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -20px 0px'
-        };
+            container.innerHTML = html;
+            attachMenuEvents();
+        }
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
+        function attachMenuEvents() {
+            // Size selection
+            var sizeOptions = document.querySelectorAll('#menuList .size-option');
+            sizeOptions.forEach(function(option) {
+                option.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var itemName = this.getAttribute('data-item-name');
+                    var price = parseInt(this.getAttribute('data-price'));
+                    var size = this.getAttribute('data-size');
+                    selectSize(this, itemName, price, size);
+                });
             });
-        }, observerOptions);
 
-        document.querySelectorAll('.menu-card, .offer-card, .snack-card, .extra-card').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'all 0.5s ease-out';
-            observer.observe(el);
-        });
+            // Add to cart buttons
+            var addBtns = document.querySelectorAll('#menuList .menu-item-action');
+            addBtns.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var itemName = this.getAttribute('data-item-name');
+                    var defaultPrice = parseInt(this.getAttribute('data-default-price'));
+                    var defaultSize = this.getAttribute('data-default-size');
+                    var price = defaultPrice;
+                    var size = defaultSize;
 
-        // Initial animation trigger
-        setTimeout(() => {
-            document.querySelectorAll('.menu-card, .offer-card, .snack-card, .extra-card').forEach(el => {
-                el.style.opacity = '1';
-                el.style.transform = 'translateY(0)';
-            });
-        }, 200);
-
-        // Update active bottom nav based on scroll position
-        window.addEventListener('scroll', () => {
-            const sections = ['offers', 'menu', 'snacks'];
-            const navItems = document.querySelectorAll('.bottom-nav-item');
-            
-            let currentSection = '';
-            sections.forEach(sectionId => {
-                const section = document.getElementById(sectionId);
-                if (section) {
-                    const rect = section.getBoundingClientRect();
-                    if (rect.top <= 100) {
-                        currentSection = sectionId;
+                    if (selectedSizes[itemName]) {
+                        price = selectedSizes[itemName].price;
+                        size = selectedSizes[itemName].size;
                     }
-                }
+
+                    addToCart(itemName, price, size, this);
+                });
+            });
+        }
+
+        // ============ EVENT LISTENERS ============
+        function initEventListeners() {
+            // Cart overlay
+            document.getElementById('cartOverlay').addEventListener('click', closeCart);
+
+            // Cart buttons
+            document.getElementById('cartIconBtn').addEventListener('click', openCart);
+            document.getElementById('bottomCartBtn').addEventListener('click', openCart);
+            document.getElementById('clearCartBtn').addEventListener('click', clearCart);
+            document.getElementById('orderNowBtn').addEventListener('click', checkoutWhatsApp);
+
+            // Category filter
+            var filterChips = document.querySelectorAll('#categoryFilter .filter-chip');
+            filterChips.forEach(function(chip) {
+                chip.addEventListener('click', function() {
+                    filterMenu(this.getAttribute('data-filter'));
+                });
             });
 
-            // Skip WhatsApp and Call buttons in nav
-        });
+            // Offer buttons
+            var offerBtns = document.querySelectorAll('.add-offer-btn');
+            offerBtns.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    addOfferToCart(this.getAttribute('data-name'), parseInt(this.getAttribute('data-price')));
+                });
+            });
+
+            // View menu button
+            var viewMenuBtn = document.getElementById('viewMenuBtn');
+            if (viewMenuBtn) {
+                viewMenuBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+
+            // Swipe to close cart
+            var startY = 0;
+            var drawer = document.getElementById('cartDrawer');
+            drawer.addEventListener('touchstart', function(e) {
+                startY = e.touches[0].clientY;
+            }, { passive: true });
+            drawer.addEventListener('touchmove', function(e) {
+                if (e.touches[0].clientY - startY > 70) {
+                    closeCart();
+                }
+            }, { passive: true });
+
+            // ESC key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeCart();
+            });
+        }
+
+        // ============ INIT ============
+        function init() {
+            renderMenu();
+            updateBadges();
+            renderCartDrawer();
+            initEventListeners();
+            console.log('🚀 UFO\'s Pizza & Cafe - Ready');
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
     </script>
 </body>
 </html>
