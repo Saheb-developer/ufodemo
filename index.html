@@ -3,1181 +3,290 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="UFO'S PIZZA - Kathmandu, Nepal. Out of this world pizza experience. Order online, fast delivery via Pathao.">
+    <meta name="description" content="UFO'S PIZZA - Kathmandu, Nepal. Out of this world pizza experience. Order online, fast delivery via Pathao. Est. 2026.">
     <meta name="theme-color" content="#0d0221">
     <title>UFO'S PIZZA - Kathmandu, Nepal | Est. 2026</title>
-    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>">
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <style>
-        :root {
-            --pizza-red: #e6392a;
-            --pizza-red-dark: #c1121f;
-            --pizza-red-light: #ff4d3a;
-            --pizza-red-glow: rgba(230, 57, 42, 0.4);
-            --ufo-green: #00ff88;
-            --ufo-green-dark: #00cc6a;
-            --ufo-green-glow: rgba(0, 255, 136, 0.4);
-            --tomato-orange: #ff6b35;
-            --cheese-yellow: #ffd700;
-            --crust-brown: #d4a574;
-            --alien-purple: #7b2fff;
-            --alien-purple-glow: rgba(123, 47, 255, 0.4);
-            --space-black: #0d0221;
-            --space-navy: #0f0a2e;
-            --bg-card: rgba(15, 10, 46, 0.85);
-            --text-primary: #f8f9fa;
-            --text-secondary: #adb5bd;
-            --text-muted: #6c757d;
-            --border-color: rgba(230, 57, 42, 0.2);
-            --border-glow: rgba(0, 255, 136, 0.3);
-            --radius: 16px;
-            --radius-sm: 10px;
-            --shadow-red: 0 0 30px rgba(230, 57, 42, 0.3);
-            --shadow-green: 0 0 20px rgba(0, 255, 136, 0.3);
-            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--space-black);
-            background-image: 
-                radial-gradient(ellipse at 30% 20%, rgba(230, 57, 42, 0.10) 0%, transparent 50%),
-                radial-gradient(ellipse at 70% 60%, rgba(0, 255, 136, 0.05) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 80%, rgba(123, 47, 255, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 40%, rgba(255, 107, 53, 0.04) 0%, transparent 60%);
-            color: var(--text-primary);
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
-            padding-bottom: 90px;
-            min-height: 100vh;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: 
-                radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.5), transparent),
-                radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,0.3), transparent),
-                radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,100,100,0.6), transparent),
-                radial-gradient(1px 1px at 55% 45%, rgba(255,255,255,0.4), transparent),
-                radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,0.3), transparent),
-                radial-gradient(1.5px 1.5px at 85% 55%, rgba(0,255,136,0.5), transparent),
-                radial-gradient(1px 1px at 15% 65%, rgba(255,255,255,0.4), transparent),
-                radial-gradient(1px 1px at 60% 75%, rgba(255,200,150,0.5), transparent),
-                radial-gradient(2px 2px at 20% 50%, rgba(255,215,0,0.4), transparent),
-                radial-gradient(1.5px 1.5px at 75% 40%, rgba(255,100,100,0.5), transparent),
-                radial-gradient(1px 1px at 50% 60%, rgba(255,255,255,0.4), transparent);
-            pointer-events: none;
-            z-index: 0;
-            animation: twinkle 4s ease-in-out infinite alternate;
-        }
-
-        @keyframes twinkle {
-            0% { opacity: 0.6; }
-            100% { opacity: 1; }
-        }
-
-        /* ============ HEADER ============ */
-        .header {
-            padding: 10px 20px;
-            border-bottom: 2px solid transparent;
-            border-image: linear-gradient(90deg, var(--pizza-red), var(--ufo-green), var(--alien-purple)) 1;
-            position: sticky;
-            top: 0;
-            background: rgba(13, 2, 33, 0.95);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            z-index: 100;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
-        }
-
-        .header-inner {
-            max-width: 680px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .logo-link { text-decoration: none; display: flex; align-items: center; gap: 10px; }
-
-        .logo-icon {
-            width: 44px;
-            height: 44px;
-            background: var(--bg-card);
-            border: 2px solid var(--ufo-green);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
-            animation: ufoFloat 3s ease-in-out infinite;
-            position: relative;
-        }
-
-        .logo-icon::after {
-            content: '';
-            position: absolute;
-            inset: -4px;
-            border-radius: 50%;
-            border: 1px solid rgba(230, 57, 42, 0.3);
-            animation: ringPulse 2s ease-in-out infinite;
-        }
-
-        @keyframes ringPulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.15); opacity: 0; }
-        }
-
-        @keyframes ufoFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
-
-        .logo-text {
-            font-size: 1.35rem;
-            font-weight: 900;
-            letter-spacing: 1px;
-            line-height: 1.1;
-        }
-
-        .logo-text .ufo {
-            background: linear-gradient(135deg, var(--ufo-green), #00e676);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .logo-text .pizza {
-            color: var(--text-primary);
-            text-shadow: 0 0 20px rgba(230, 57, 42, 0.5);
-        }
-
-        .logo-text .est {
-            color: var(--text-muted);
-            font-size: 0.45rem;
-            font-weight: 400;
-            letter-spacing: 3px;
-            display: block;
-            text-transform: uppercase;
-        }
-
-        .header-actions { display: flex; gap: 6px; align-items: center; }
-
-        .icon-btn {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            font-size: 1.1rem;
-            cursor: pointer;
-            padding: 8px;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-
-        .icon-btn:hover { border-color: var(--pizza-red); box-shadow: var(--shadow-red); }
-
-        .badge {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            background: var(--pizza-red);
-            color: white;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            font-size: 0.6rem;
-            font-weight: 700;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid var(--space-black);
-            box-shadow: 0 0 12px rgba(230, 57, 42, 0.6);
-            animation: badgePulse 2s infinite;
-        }
-
-        @keyframes badgePulse {
-            0%, 100% { box-shadow: 0 0 12px rgba(230, 57, 42, 0.6); }
-            50% { box-shadow: 0 0 20px rgba(230, 57, 42, 0.9); }
-        }
-
-        .badge.show { display: flex; }
-
-        /* ============ MAIN CONTAINER ============ */
-        .main-container { max-width: 680px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 1; }
-
-        /* ============ HERO ============ */
-        .hero {
-            text-align: center;
-            padding: 36px 0 20px;
-            position: relative;
-        }
-
-        .hero-est {
-            color: var(--cheese-yellow);
-            font-weight: 700;
-            font-size: 0.6rem;
-            letter-spacing: 3px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .hero-est::before, .hero-est::after {
-            content: '';
-            width: 20px;
-            height: 1px;
-            background: var(--pizza-red);
-        }
-
-        .hero .pizza-emoji {
-            font-size: 2.5rem;
-            display: block;
-            margin-bottom: 8px;
-            animation: pizzaSpin 3s ease-in-out infinite;
-        }
-
-        @keyframes pizzaSpin {
-            0%, 100% { transform: rotate(0deg) scale(1); }
-            25% { transform: rotate(-5deg) scale(1.1); }
-            75% { transform: rotate(5deg) scale(1.1); }
-        }
-
-        .hero h1 {
-            font-size: 2.2rem;
-            font-weight: 900;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
-            line-height: 1.2;
-        }
-
-        .hero h1 .red { color: var(--pizza-red); }
-        .hero h1 .green { color: var(--ufo-green); }
-        .hero h1 .gold { color: var(--cheese-yellow); }
-
-        .hero-subtitle {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            max-width: 350px;
-            margin: 0 auto;
-        }
-
-        /* ============ QUICK INFO ============ */
-        .quick-info {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .quick-info-item {
-            background: var(--bg-card);
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            color: var(--text-secondary);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        /* ============ SECTIONS ============ */
-        .section { padding: 16px 0 24px; }
-
-        .section-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 14px;
-            color: var(--text-primary);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .section-title::after {
-            content: '';
-            flex: 1;
-            height: 2px;
-            background: linear-gradient(90deg, var(--pizza-red), var(--ufo-green), transparent);
-            border-radius: 1px;
-        }
-
-        /* ============ OFFERS ============ */
-        .offers-grid { display: grid; gap: 10px; }
-
-        .offer-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .offer-card.featured {
-            border-color: rgba(230, 57, 42, 0.5);
-            background: linear-gradient(135deg, rgba(230, 57, 42, 0.08), rgba(0, 255, 136, 0.03));
-            box-shadow: var(--shadow-red);
-        }
-
-        .offer-tag {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--pizza-red), var(--pizza-red-dark));
-            color: white;
-            font-size: 0.6rem;
-            padding: 3px 10px;
-            border-radius: 10px;
-            font-weight: 700;
-            margin-bottom: 6px;
-            letter-spacing: 0.5px;
-        }
-
-        .offer-info h3 { font-size: 0.95rem; margin-bottom: 2px; font-weight: 600; }
-        .offer-info p { font-size: 0.7rem; color: var(--text-secondary); }
-
-        .offer-price-section { text-align: right; flex-shrink: 0; }
-        .offer-price { 
-            font-size: 1.8rem; 
-            font-weight: 900; 
-            background: linear-gradient(135deg, var(--pizza-red), var(--tomato-orange));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .offer-price small { 
-            font-size: 0.55rem; 
-            font-weight: 400; 
-            color: var(--text-muted); 
-            display: block;
-            -webkit-text-fill-color: var(--text-muted);
-        }
-
-        .offer-add-btn {
-            margin-top: 8px;
-            padding: 8px 16px;
-            background: var(--pizza-red);
-            color: white;
-            border: none;
-            border-radius: 20px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(230, 57, 42, 0.4);
-        }
-
-        .offer-add-btn:active { transform: scale(0.95); background: var(--pizza-red-dark); }
-        .offer-add-btn.green { background: var(--ufo-green); color: var(--space-black); box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3); }
-
-        /* ============ FILTER ============ */
-        .category-filter {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            padding-bottom: 14px;
-            scrollbar-width: none;
-        }
-        .category-filter::-webkit-scrollbar { display: none; }
-
-        .filter-chip {
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.72rem;
-            border: 1px solid var(--border-color);
-            background: var(--bg-card);
-            color: var(--text-secondary);
-            cursor: pointer;
-            white-space: nowrap;
-            flex-shrink: 0;
-            transition: all 0.3s;
-            backdrop-filter: blur(10px);
-        }
-
-        .filter-chip.active {
-            background: linear-gradient(135deg, var(--pizza-red), var(--pizza-red-dark));
-            border-color: transparent;
-            color: white;
-            box-shadow: var(--shadow-red);
-        }
-
-        /* ============ MENU ============ */
-        .menu-list { display: flex; flex-direction: column; gap: 8px; }
-
-        .menu-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 16px;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s;
-            position: relative;
-        }
-
-        .menu-item:hover { border-color: rgba(230, 57, 42, 0.4); box-shadow: var(--shadow-card); }
-
-        .menu-item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
-        .menu-item-name { font-size: 0.9rem; font-weight: 600; }
-
-        .menu-item-badge {
-            font-size: 0.6rem;
-            color: var(--cheese-yellow);
-            font-weight: 600;
-            margin-left: 8px;
-            letter-spacing: 0.5px;
-            background: rgba(255, 215, 0, 0.1);
-            padding: 2px 8px;
-            border-radius: 8px;
-        }
-
-        .menu-item-desc { font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.4; }
-        .menu-item-sizes { display: flex; gap: 6px; margin-bottom: 12px; }
-
-        .size-option {
-            flex: 1;
-            padding: 8px 4px;
-            text-align: center;
-            border-radius: var(--radius-sm);
-            font-size: 0.68rem;
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            cursor: pointer;
-            background: transparent;
-            transition: all 0.3s;
-        }
-
-        .size-option.selected {
-            border-color: var(--pizza-red);
-            color: var(--pizza-red-light);
-            background: rgba(230, 57, 42, 0.08);
-            box-shadow: 0 0 12px rgba(230, 57, 42, 0.15);
-        }
-
-        .size-option .size-label { font-weight: 600; color: var(--text-primary); font-size: 0.7rem; }
-        .size-option .size-price { color: var(--pizza-red-light); font-weight: 700; font-size: 0.75rem; }
-
-        .menu-item-action {
-            width: 100%;
-            padding: 10px;
-            background: var(--pizza-red);
-            color: white;
-            border: none;
-            border-radius: 22px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(230, 57, 42, 0.3);
-        }
-
-        .menu-item-action:active { transform: scale(0.97); background: var(--pizza-red-dark); }
-        .menu-item-action.added { background: rgba(230, 57, 42, 0.2); color: var(--pizza-red-light); box-shadow: none; border: 1px solid rgba(230, 57, 42, 0.3); }
-
-        /* ============ MAP SECTION ============ */
-        .map-section {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-            box-shadow: var(--shadow-card);
-        }
-
-        .map-header {
-            padding: 16px 18px 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .map-header .map-icon {
-            width: 40px;
-            height: 40px;
-            background: rgba(230, 57, 42, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-        }
-
-        .map-header h3 {
-            font-size: 0.9rem;
-            font-weight: 700;
-        }
-
-        .map-header p {
-            font-size: 0.65rem;
-            color: var(--text-muted);
-        }
-
-        .map-container {
-            position: relative;
-            width: 100%;
-            height: 250px;
-            background: var(--space-navy);
-            overflow: hidden;
-        }
-
-        .map-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            filter: invert(90%) hue-rotate(180deg) brightness(1.2) contrast(0.9);
-        }
-
-        .map-actions {
-            padding: 12px 18px;
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .map-action-btn {
-            flex: 1;
-            padding: 10px;
-            border-radius: 20px;
-            font-size: 0.72rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            transition: all 0.2s;
-            border: none;
-            min-width: 120px;
-        }
-
-        .map-action-btn.directions {
-            background: var(--pizza-red);
-            color: white;
-            box-shadow: 0 4px 15px rgba(230, 57, 42, 0.3);
-        }
-
-        .map-action-btn.directions:active { background: var(--pizza-red-dark); }
-
-        .map-action-btn.call {
-            background: transparent;
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-        }
-
-        .map-action-btn.call:active { border-color: var(--pizza-red); }
-
-        .map-info-row {
-            display: flex;
-            gap: 15px;
-            padding: 8px 18px 16px;
-            flex-wrap: wrap;
-        }
-
-        .map-info-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.65rem;
-            color: var(--text-muted);
-        }
-
-        .map-info-item .icon { font-size: 0.85rem; }
-
-        /* ============ CART ============ */
-        .overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.8);
-            z-index: 200;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
-        }
-        .overlay.open { opacity: 1; pointer-events: auto; }
-
-        .cart-drawer {
-            position: fixed;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%) translateY(100%);
-            width: 100%;
-            max-width: 680px;
-            max-height: 80vh;
-            background: var(--space-navy);
-            border-radius: 24px 24px 0 0;
-            z-index: 201;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
-            border: 1px solid var(--border-color);
-            border-bottom: none;
-            box-shadow: 0 -10px 50px rgba(0,0,0,0.7);
-        }
-        .cart-drawer.open { transform: translateX(-50%) translateY(0); }
-
-        .cart-drag-handle {
-            width: 36px;
-            height: 4px;
-            background: var(--border-color);
-            border-radius: 2px;
-            margin: 12px auto 8px;
-        }
-
-        .cart-header {
-            padding: 4px 20px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .cart-title { font-size: 1rem; font-weight: 700; }
-        .cart-clear-btn { background: none; border: none; color: var(--pizza-red-light); font-size: 0.72rem; cursor: pointer; font-weight: 500; }
-
-        .cart-body { flex: 1; overflow-y: auto; padding: 8px 20px; }
-        .cart-empty { text-align: center; padding: 40px; color: var(--text-muted); }
-        .cart-empty-icon { font-size: 3.5rem; margin-bottom: 12px; opacity: 0.6; }
-
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(230, 57, 42, 0.1);
-            gap: 12px;
-        }
-
-        .cart-item-details h4 { font-size: 0.82rem; }
-        .cart-item-details .meta { font-size: 0.65rem; color: var(--text-muted); }
-        .cart-item-price { font-weight: 600; font-size: 0.8rem; color: var(--pizza-red-light); white-space: nowrap; }
-        .cart-item-controls { display: flex; align-items: center; gap: 8px; }
-
-        .qty-control { display: flex; align-items: center; gap: 4px; }
-        .qty-btn {
-            width: 28px; height: 28px;
-            border-radius: 50%;
-            border: 1px solid var(--border-color);
-            background: none;
-            color: var(--text-primary);
-            cursor: pointer;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .qty-btn:active { background: var(--pizza-red); border-color: var(--pizza-red); }
-        .qty-value { font-weight: 600; font-size: 0.8rem; min-width: 20px; text-align: center; }
-        .remove-item-btn { background: none; border: none; color: var(--pizza-red-light); cursor: pointer; font-size: 0.85rem; }
-
-        .cart-footer { padding: 14px 20px 20px; border-top: 1px solid var(--border-color); }
-        .cart-summary { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.9rem; font-weight: 600; }
-        .cart-total-amount { 
-            font-size: 1.3rem; 
-            font-weight: 900;
-            background: linear-gradient(135deg, var(--pizza-red), var(--tomato-orange));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .cart-checkout-btn {
-            width: 100%;
-            padding: 14px;
-            background: #25D366;
-            color: white;
-            border: none;
-            border-radius: 25px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
-        }
-
-        /* ============ TOAST ============ */
-        .toast-container {
-            position: fixed;
-            bottom: 120px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 9999;
-            pointer-events: none;
-        }
-
-        .toast {
-            background: var(--bg-card);
-            color: var(--pizza-red-light);
-            padding: 12px 24px;
-            border-radius: 25px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            border: 1px solid rgba(230, 57, 42, 0.3);
-            box-shadow: var(--shadow-red);
-            white-space: nowrap;
-            backdrop-filter: blur(10px);
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.3s ease;
-        }
-
-        .toast.visible { opacity: 1; transform: translateY(0); }
-
-        /* ============ BOTTOM NAV ============ */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 680px;
-            background: rgba(15, 10, 46, 0.98);
-            border-top: 2px solid transparent;
-            border-image: linear-gradient(90deg, var(--pizza-red), var(--ufo-green)) 1;
-            padding: 8px 16px 12px;
-            display: flex;
-            gap: 8px;
-            z-index: 99;
-            backdrop-filter: blur(20px);
-        }
-
-        .nav-btn {
-            flex: 1;
-            padding: 10px;
-            border-radius: 25px;
-            border: none;
-            font-weight: 600;
-            font-size: 0.75rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-
-        .nav-btn-secondary { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); }
-        .nav-btn-primary { background: #25D366; color: white; flex: 2; font-weight: 700; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
-
-        /* ============ FOOTER ============ */
-        .site-footer {
-            text-align: center;
-            padding: 28px 16px 20px;
-            border-top: 1px solid var(--border-color);
-            margin-top: 8px;
-        }
-
-        .footer-logo { 
-            font-size: 1.2rem; 
-            font-weight: 900;
-            background: linear-gradient(135deg, var(--pizza-red), var(--ufo-green));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: 1px;
-        }
-        .footer-logo span { color: var(--text-muted); font-size: 0.5rem; letter-spacing: 2px; display: block; -webkit-text-fill-color: var(--text-muted); }
-        .footer-phone { font-size: 1.2rem; font-weight: 700; color: var(--pizza-red-light); text-decoration: none; }
-        .footer-location { color: var(--text-muted); font-size: 0.65rem; letter-spacing: 1px; }
-
-        .footer-social { display: flex; justify-content: center; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
-
-        .social-link {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.72rem;
-            padding: 7px 14px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-card);
-            transition: all 0.3s;
-        }
-
-        .social-link:hover { border-color: var(--pizza-red); color: var(--pizza-red-light); }
-
-        @media (min-width: 600px) {
-            .hero h1 { font-size: 2.8rem; }
-            .offers-grid { grid-template-columns: 1fr 1fr; }
-            .offer-card.featured { grid-column: 1 / -1; }
-            .menu-list { display: grid; grid-template-columns: 1fr 1fr; }
-            .map-container { height: 300px; }
-        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--red:#e6392a;--red-dark:#c1121f;--red-light:#ff4d3a;--green:#00ff88;--green-dark:#00cc6a;--yellow:#ffd700;--orange:#ff6b35;--purple:#7b2fff;--bg:#0d0221;--bg2:#0f0a2e;--card:rgba(15,10,46,0.9);--text:#f8f9fa;--text2:#adb5bd;--text3:#6c757d;--border:rgba(230,57,42,0.25);--radius:14px;--radius-sm:8px}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);background-image:radial-gradient(ellipse at 30% 20%,rgba(230,57,42,0.08) 0%,transparent 50%),radial-gradient(ellipse at 70% 60%,rgba(0,255,136,0.04) 0%,transparent 50%);color:var(--text);line-height:1.5;padding-bottom:85px;min-height:100vh}
+        .header{padding:10px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(13,2,33,0.98);backdrop-filter:blur(20px);z-index:100}
+        .header-inner{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+        .logo-link{text-decoration:none;display:flex;align-items:center;gap:8px}
+        .logo-icon{width:42px;height:42px;background:var(--card);border:2px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+        .logo-text{font-size:1.3rem;font-weight:900;line-height:1.1}
+        .logo-text .ufo{color:var(--green)}.logo-text .pizza{color:var(--text)}
+        .logo-text .est{color:var(--text3);font-size:0.45rem;font-weight:400;letter-spacing:2px;display:block}
+        .icon-btn{background:var(--card);border:1px solid var(--border);color:var(--text);cursor:pointer;padding:8px;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;position:relative}
+        .badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:white;width:18px;height:18px;border-radius:50%;font-size:0.55rem;font-weight:700;display:none;align-items:center;justify-content:center}
+        .badge.show{display:flex}
+        .main-container{max-width:680px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
+        .hero{text-align:center;padding:30px 0 16px}
+        .hero h1{font-size:2.2rem;font-weight:900;letter-spacing:-0.5px}
+        .hero h1 .red{color:var(--red)}.hero h1 .gold{color:var(--yellow)}.hero h1 .green{color:var(--green)}
+        .hero-subtitle{color:var(--text2);font-size:0.85rem;margin-top:8px}
+        .quick-info{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;justify-content:center}
+        .quick-info-item{background:var(--card);padding:7px 14px;border-radius:20px;font-size:0.7rem;border:1px solid var(--border);display:flex;align-items:center;gap:5px}
+        .btn{padding:8px 16px;border-radius:20px;font-size:0.7rem;font-weight:700;cursor:pointer;border:none;transition:all 0.15s}
+        .btn-red{background:var(--red);color:white}
+        .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+        .btn-whatsapp{background:#25D366;color:white}
+        .btn-full{width:100%;padding:12px;border-radius:22px;font-size:0.85rem}
+        .section{padding:12px 0 20px}
+        .section-title{font-size:1rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+        .section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--red),var(--green),transparent)}
+        .offers-grid{display:grid;gap:8px}
+        .offer-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;justify-content:space-between;align-items:center}
+        .offer-card.featured{border-left:3px solid var(--red);background:rgba(230,57,42,0.08)}
+        .offer-tag{background:var(--red);color:white;font-size:0.58rem;padding:2px 8px;border-radius:8px;display:inline-block;margin-bottom:5px}
+        .offer-info h3{font-size:0.9rem}.offer-info p{font-size:0.68rem;color:var(--text2)}
+        .offer-price{font-size:1.5rem;font-weight:900;color:var(--red)}
+        .category-filter{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+        .category-filter::-webkit-scrollbar{display:none}
+        .filter-chip{padding:6px 14px;border-radius:20px;font-size:0.7rem;border:1px solid var(--border);background:var(--card);color:var(--text2);cursor:pointer;white-space:nowrap}
+        .filter-chip.active{background:var(--red);border-color:var(--red);color:white}
+        .menu-list{display:flex;flex-direction:column;gap:8px}
+        @media(min-width:600px){.offers-grid{grid-template-columns:1fr 1fr}.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+        .menu-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;transition:all 0.2s}
+        .menu-item-header{display:flex;justify-content:space-between;margin-bottom:5px}
+        .menu-item-name{font-size:0.85rem;font-weight:700}
+        .menu-item-badge{font-size:0.6rem;color:var(--yellow);margin-left:6px}
+        .menu-item-desc{font-size:0.68rem;color:var(--text2);margin-bottom:10px;line-height:1.4}
+        .menu-item-sizes{display:flex;gap:6px;margin-bottom:12px}
+        .size-option{flex:1;padding:6px 2px;text-align:center;border-radius:var(--radius-sm);font-size:0.65rem;border:1px solid var(--border);cursor:pointer;background:transparent;color:var(--text2);transition:all 0.1s}
+        .size-option.selected{border-color:var(--red);background:rgba(230,57,42,0.12);color:var(--red-light)}
+        .size-option .size-label{font-weight:600;font-size:0.7rem}
+        .size-option .size-price{color:var(--red-light);font-weight:700}
+        .btn-add{width:100%;padding:9px;background:linear-gradient(135deg,var(--red),var(--red-dark));color:white;border:none;border-radius:20px;font-weight:700;cursor:pointer;transition:opacity 0.15s}
+        .btn-add:active{opacity:0.8}
+        .track-section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+        .track-input-group{display:flex;gap:8px;margin-bottom:16px}
+        .track-input{flex:1;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.03);color:var(--text);font-size:0.85rem}
+        .track-input:focus{outline:none;border-color:var(--red)}
+        .order-status-display{display:none;margin-top:12px;padding:14px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid var(--border)}
+        .order-status-display.active{display:block}
+        .status-badge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:0.65rem;font-weight:700}
+        .status-pending{background:rgba(245,158,11,0.15);color:#fbbf24}
+        .status-preparing{background:rgba(139,92,246,0.15);color:#a78bfa}
+        .status-ready{background:rgba(16,185,129,0.15);color:#34d399}
+        .status-delivered{background:rgba(107,114,128,0.15);color:#9ca3af}
+        .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;opacity:0;pointer-events:none;transition:opacity 0.25s}
+        .overlay.open{opacity:1;pointer-events:auto}
+        .cart-drawer{position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(100%);width:100%;max-width:680px;max-height:80vh;background:var(--bg2);border-radius:24px 24px 0 0;z-index:201;display:flex;flex-direction:column;transition:transform 0.35s cubic-bezier(0.2,0.9,0.4,1.1);border-top:1px solid var(--border)}
+        .cart-drawer.open{transform:translateX(-50%) translateY(0)}
+        .cart-drag{width:40px;height:4px;background:var(--border);border-radius:2px;margin:12px auto 8px}
+        .cart-header{padding:0 18px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+        .cart-header h3{font-size:1rem}
+        .cart-clear-btn{background:none;border:none;color:var(--red-light);font-size:0.7rem;cursor:pointer}
+        .cart-body{flex:1;overflow-y:auto;padding:12px 18px;max-height:45vh}
+        .cart-empty{text-align:center;padding:40px;color:var(--text3)}
+        .cart-empty-icon{font-size:3rem;margin-bottom:8px;opacity:0.6}
+        .cart-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06);gap:10px}
+        .cart-item-details h4{font-size:0.82rem;font-weight:600}
+        .cart-item-details .meta{font-size:0.62rem;color:var(--text3)}
+        .cart-item-price{font-weight:700;font-size:0.8rem;color:var(--red-light)}
+        .cart-item-controls{display:flex;align-items:center;gap:8px}
+        .qty-btn{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,0.05);color:var(--text);cursor:pointer;font-size:0.9rem;display:flex;align-items:center;justify-content:center}
+        .qty-btn:active{background:var(--red);border-color:var(--red)}
+        .remove-item-btn{background:none;border:none;color:var(--red-light);cursor:pointer;font-size:1rem;padding:4px}
+        .cart-footer{padding:14px 18px 20px;border-top:1px solid var(--border)}
+        .cart-summary{display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.85rem}
+        .cart-total-amount{font-size:1.2rem;font-weight:900;color:var(--red)}
+        .cart-discount{color:var(--green);font-size:0.72rem;margin-bottom:8px}
+        .delivery-form{background:rgba(255,255,255,0.03);padding:12px;border-radius:12px;margin-bottom:14px;border:1px solid var(--border)}
+        .delivery-form h4{font-size:0.75rem;font-weight:600;margin-bottom:8px}
+        .form-input{width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);font-size:0.75rem;margin-bottom:8px;font-family:inherit}
+        .form-input:focus{outline:none;border-color:var(--red)}
+        .success-modal{position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s}
+        .success-modal.open{opacity:1;pointer-events:auto}
+        .success-content{background:var(--bg2);border:1px solid var(--border);border-radius:24px;padding:28px 20px;max-width:400px;width:90%;text-align:center}
+        .success-icon{font-size:3.5rem;margin-bottom:12px}
+        .success-id{font-size:1rem;font-weight:700;color:var(--red);margin:12px 0;padding:8px;background:rgba(230,57,42,0.1);border-radius:8px;word-break:break-all}
+        .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:680px;background:rgba(13,2,33,0.98);border-top:1px solid var(--border);padding:8px 16px 12px;display:flex;gap:10px;z-index:99;backdrop-filter:blur(10px)}
+        .nav-btn{flex:1;padding:10px;border-radius:28px;font-weight:600;font-size:0.75rem;cursor:pointer;text-align:center;background:var(--card);color:var(--text);border:1px solid var(--border);transition:all 0.15s}
+        .nav-btn-primary{background:#25D366;color:white;flex:2;border:none}
+        .nav-btn:active{transform:scale(0.97)}
+        .site-footer{text-align:center;padding:24px 16px 20px;border-top:1px solid var(--border);margin-top:12px}
+        .footer-phone{font-size:1rem;font-weight:700;color:var(--red-light);text-decoration:none}
+        .footer-social{display:flex;justify-content:center;gap:8px;margin:12px 0;flex-wrap:wrap}
+        .social-link{color:var(--text2);text-decoration:none;font-size:0.7rem;padding:5px 12px;border-radius:18px;border:1px solid var(--border);background:var(--card)}
+        .toast-container{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:9999;pointer-events:none}
+        .toast{background:var(--card);color:var(--red-light);padding:10px 20px;border-radius:30px;font-size:0.75rem;font-weight:500;border:1px solid var(--red);opacity:0;transform:translateY(15px);transition:all 0.2s ease;white-space:nowrap}
+        .toast.visible{opacity:1;transform:translateY(0)}
+        .whatsapp-float{position:fixed;bottom:100px;right:16px;z-index:90;width:50px;height:50px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 15px rgba(37,211,102,0.4);text-decoration:none}
+        @media(max-width:480px){.hero h1{font-size:1.8rem}}
     </style>
 </head>
 <body>
-    <div class="toast-container"><div class="toast" id="toast"></div></div>
+    <div class="toast-container"><div class="toast" id="toastMsg">🍕 Added to cart</div></div>
     <div class="overlay" id="cartOverlay"></div>
-
-    <aside class="cart-drawer" id="cartDrawer">
-        <div class="cart-drag-handle"></div>
-        <div class="cart-header">
-            <h3 class="cart-title">🛒 Your Order</h3>
-            <button class="cart-clear-btn" id="clearCartBtn">Clear all</button>
-        </div>
-        <div class="cart-body" id="cartBody">
-            <div class="cart-empty"><div class="cart-empty-icon">🍕</div><p>Your cart is empty</p><p style="font-size:0.7rem;">Add some delicious pizza!</p></div>
-        </div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drag"></div>
+        <div class="cart-header"><h3>🛒 Your Order</h3><button class="cart-clear-btn" id="clearCartBtn">Clear all</button></div>
+        <div class="cart-body" id="cartBody"><div class="cart-empty"><div class="cart-empty-icon">🍕</div><p>Your cart is empty</p></div></div>
         <div class="cart-footer" id="cartFooter"></div>
-    </aside>
+    </div>
+    <div class="success-modal" id="successModal"><div class="success-content"><div class="success-icon">✅</div><h2 style="font-size:1.2rem;margin-bottom:6px;">Order Placed!</h2><p style="color:var(--text2);font-size:0.75rem;">Order ID:</p><div class="success-id" id="successOrderId">---</div><button id="openWABtn" class="btn btn-whatsapp btn-full" style="margin-bottom:8px;">💬 Confirm on WhatsApp</button><button id="closeSuccessBtn" class="btn btn-outline btn-full">Close</button></div></div>
 
-    <header class="header">
-        <div class="header-inner">
-            <a href="#" class="logo-link">
-                <div class="logo-icon">🛸</div>
-                <div class="logo-text">
-                    <span class="ufo">UFO'S</span> <span class="pizza">PIZZA</span>
-                    <span class="est">Est. 2026 · Kathmandu</span>
-                </div>
-            </a>
-            <div class="header-actions">
-                <a href="tel:9797621338" class="icon-btn">📞</a>
-                <button class="icon-btn" id="cartIconBtn">
-                    🛒
-                    <span class="badge" id="headerCartBadge">0</span>
-                </button>
-            </div>
-        </div>
-    </header>
+    <header class="header"><div class="header-inner"><a href="#" class="logo-link"><div class="logo-icon">🛸</div><div class="logo-text"><span class="ufo">UFO'S</span> <span class="pizza">PIZZA</span><span class="est">Est. 2026 · Kathmandu</span></div></a><div class="header-actions"><button class="icon-btn" id="cartIconBtn">🛒<span class="badge" id="cartBadge">0</span></button></div></div></header>
 
     <main class="main-container">
-        <!-- Hero -->
-        <section class="hero">
-            <span class="hero-est">EST. 2026 · KATHMANDU, NEPAL</span>
-            <span class="pizza-emoji">🍕</span>
-            <h1>
-                <span class="red">Out of This World</span><br>
-                <span class="gold">Pizza</span> <span class="green">Experience</span>
-            </h1>
-            <p class="hero-subtitle">Pre-order 30 minutes to 2 hours before your meal</p>
-        </section>
+        <section class="hero"><h1><span class="red">Out of This World</span><br><span class="gold">Pizza</span> <span class="green">Experience</span></h1><p class="hero-subtitle">Pre-order 30min-2hr · Pathao delivery · Fresh daily</p><div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"><a href="#menu" class="btn btn-red">🍕 Order Now</a></div></section>
+        <div class="quick-info"><div class="quick-info-item">📞 9815845376</div><div class="quick-info-item">🚚 Pathao Delivery</div><div class="quick-info-item">⭐ Fresh Daily</div><div class="quick-info-item">⏰ Pre-order 30min-2hr</div></div>
 
-        <!-- Quick Info -->
-        <div class="quick-info">
-            <div class="quick-info-item">📞 9797621338</div>
-            <div class="quick-info-item">🚚 Pathao Delivery</div>
-            <div class="quick-info-item">⭐ Fresh Daily</div>
-            <div class="quick-info-item">⏰ Pre-order 30min-2hr</div>
-        </div>
+        <section id="offers"><h2 class="section-title">🏷️ Special Offers</h2><div class="offers-grid" id="offersContainer"></div></section>
 
-        <!-- Offers -->
-        <section class="section" id="offers">
-            <h2 class="section-title">🍕 Special Offers</h2>
-            <div class="offers-grid">
-                <article class="offer-card featured">
-                    <div class="offer-info">
-                        <span class="offer-tag">🔥 BEST VALUE</span>
-                        <h3>Veg Combo · 8 Pizzas</h3>
-                        <p>Capsicum, Tomato & Onion · 7" each</p>
-                    </div>
-                    <div class="offer-price-section">
-                        <div class="offer-price">₹999<small>one-time</small></div>
-                        <button class="offer-add-btn add-offer-btn" data-name="Veg Combo (8 Pizzas)" data-price="999">+ Add</button>
-                    </div>
-                </article>
-                <article class="offer-card">
-                    <div class="offer-info"><h3>Non-Veg Combo · 8 Pizzas</h3><p>Non-veg options · 7" each</p></div>
-                    <div class="offer-price-section">
-                        <div class="offer-price">₹1,399<small>one-time</small></div>
-                        <button class="offer-add-btn add-offer-btn" data-name="Non-Veg Combo (8 Pizzas)" data-price="1399">+ Add</button>
-                    </div>
-                </article>
-                <article class="offer-card">
-                    <div class="offer-info"><h3>Individual Deals</h3><p>Veg ₹149 · Non-Veg ₹199 · Paneer ₹199</p></div>
-                    <div class="offer-price-section">
-                        <div class="offer-price">₹149<small>starting</small></div>
-                        <a href="#menu" class="offer-add-btn green" id="viewMenuBtn">View Menu</a>
-                    </div>
-                </article>
-            </div>
-        </section>
+        <section id="menu"><h2 class="section-title">🍕 Full Menu</h2><nav class="category-filter" id="categoryFilter"><button class="filter-chip active" data-filter="all">🔥 All</button><button class="filter-chip" data-filter="nonveg">🍗 Non-Veg</button><button class="filter-chip" data-filter="veg">🧀 Veg</button><button class="filter-chip" data-filter="bestseller">⭐ Bestsellers</button></nav><div class="menu-list" id="menuList"></div></section>
 
-        <!-- Menu -->
-        <section class="section" id="menu">
-            <h2 class="section-title">🍕 Full Menu</h2>
-            <nav class="category-filter" id="categoryFilter">
-                <button class="filter-chip active" data-filter="all">🔥 All</button>
-                <button class="filter-chip" data-filter="nonveg">🍗 Non-Veg</button>
-                <button class="filter-chip" data-filter="veg">🧀 Veg</button>
-                <button class="filter-chip" data-filter="bestseller">⭐ Bestsellers</button>
-            </nav>
-            <div class="menu-list" id="menuList"></div>
-        </section>
+        <section id="track"><h2 class="section-title">🔍 Track Your Order</h2><div class="track-section"><div class="track-input-group"><input type="text" id="trackOrderInput" class="track-input" placeholder="Enter Order ID (e.g., UFO123456)"><button id="trackOrderBtn" class="btn btn-red">Check Status</button></div><div class="order-status-display" id="orderStatusDisplay"><div id="orderStatusContent"></div></div></div></section>
 
-        <!-- 📍 GOOGLE MAPS SECTION -->
-        <section class="section" id="location">
-            <h2 class="section-title">📍 Find Us</h2>
-            <div class="map-section">
-                <div class="map-header">
-                    <div class="map-icon">📍</div>
-                    <div>
-                        <h3>UFO'S PIZZA</h3>
-                        <p>Kathmandu, Nepal</p>
-                    </div>
-                </div>
-                <div class="map-container">
-                    <!-- Google Maps Embed - Replace with your exact location -->
-                    <iframe 
-                        src="https://www.google.com/maps/embed/v1/place?q=P87R%2B6RH%20Kathmandu&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"
-                        allowfullscreen="" 
-                        loading="lazy" 
-                        referrerpolicy="no-referrer-when-downgrade"
-                        title="UFO'S PIZZA Location">
-                    </iframe>
-                </div>
-                <div class="map-actions">
-                    <a href="https://share.google/W7aBlSNp4Lm80ntNe" target="_blank" rel="noopener" class="map-action-btn directions">
-                        🗺️ Get Directions
-                    </a>
-                    <a href="tel:9797621338" class="map-action-btn call">
-                        📞 Call Us
-                    </a>
-                </div>
-                <div class="map-info-row">
-                    <div class="map-info-item">
-                        <span class="icon">🕐</span>
-                        <span>Open Daily · Pre-order 30min-2hr</span>
-                    </div>
-                    <div class="map-info-item">
-                        <span class="icon">🚚</span>
-                        <span>Delivery via Pathao</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="site-footer">
-            <div class="footer-logo">UFO'S PIZZA<span>EST. 2026 · KATHMANDU, NEPAL</span></div>
-            <p style="color:var(--text-secondary); font-size:0.75rem;">Thank you for choosing us! 🍕🛸</p>
-            <a href="tel:9797621338" class="footer-phone">📞 9797621338</a>
-            <p class="footer-location">📍 Kathmandu, Nepal</p>
-            <nav class="footer-social">
-                <a href="https://wa.me/919797621338" target="_blank" rel="noopener" class="social-link">💬 WhatsApp</a>
-                <a href="https://www.instagram.com/ufos.pizza?igsh=N3U5bHJqaGUzczV5" target="_blank" rel="noopener" class="social-link">📷 Instagram</a>
-                <a href="https://www.tiktok.com/@ufos.pizza?_r=1&_t=ZS-95pUHz5z6f7" target="_blank" rel="noopener" class="social-link">🎵 TikTok</a>
-                <a href="https://www.facebook.com/share/p/1FQWUb6wzR/" target="_blank" rel="noopener" class="social-link">📘 Facebook</a>
-            </nav>
-            <p style="color:var(--text-muted); font-size:0.6rem;">Follow Instagram & TikTok for exclusive offers</p>
-        </footer>
+        <footer class="site-footer"><div class="footer-logo" style="font-weight:700">UFO'S PIZZA</div><p style="color:var(--text2);font-size:0.65rem;margin:8px 0">Thank you for choosing us! 🍕🛸</p><a href="tel:9815845376" class="footer-phone">📞 9815845376</a><nav class="footer-social"><a href="https://wa.me/919815845376" target="_blank" class="social-link">💬 WhatsApp</a><a href="#" class="social-link">📷 Instagram</a><a href="#" class="social-link">🎵 TikTok</a></nav></footer>
     </main>
 
-    <!-- Bottom Nav -->
-    <nav class="bottom-nav">
-        <a href="tel:9797621338" class="nav-btn nav-btn-secondary">📞 Call</a>
-        <button class="nav-btn nav-btn-secondary" id="bottomCartBtn">🛒 <span id="bottomCartCount">0</span></button>
-        <button class="nav-btn nav-btn-primary" id="orderNowBtn">💬 Order Now</button>
-    </nav>
+    <nav class="bottom-nav"><button class="nav-btn" id="bottomCartBtn">🛒 Cart <span id="bottomCartCount">0</span></button><button class="nav-btn nav-btn-primary" id="checkoutMainBtn">💬 Order Now</button></nav>
+    <a href="https://wa.me/919815845376" target="_blank" class="whatsapp-float">💬</a>
 
     <script>
-        'use strict';
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyAJSI5oeaoHSiRdSoy8nx-ah8rOmgFw3CI",
+            authDomain: "ufo-989.firebaseapp.com",
+            projectId: "ufo-989",
+            storageBucket: "ufo-989.firebasestorage.app",
+            messagingSenderId: "284045771829",
+            appId: "1:284045771829:web:8a0d92a174380bae01dd7c",
+            measurementId: "G-ZWWD1GEBZG"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const WA_NUMBER = "9815845376";
 
-        var MENU_DATA = [
-            { id: 1, name: 'Chicken Delight', desc: 'Onion & Chicken Tikka', sizes: [{s:'7"',p:220},{s:'10"',p:499},{s:'12"',p:599}], cat: 'nonveg', best: false },
-            { id: 2, name: 'Chicago BBQ', desc: 'Onion, Capsicum & BBQ Chicken', sizes: [{s:'7"',p:220},{s:'10"',p:499},{s:'12"',p:599}], cat: 'nonveg', best: false },
-            { id: 3, name: 'Hot Tandoori', desc: 'Chicken Tikka, Seekh, Jalapenos & Paprika', sizes: [{s:'7"',p:290},{s:'10"',p:699},{s:'12"',p:799}], cat: 'nonveg', best: true },
-            { id: 4, name: 'Chicken Lover', desc: 'Chicken Tikka, BBQ Chicken, Smoked Chicken', sizes: [{s:'7"',p:290},{s:'10"',p:699},{s:'12"',p:799}], cat: 'nonveg', best: false },
-            { id: 5, name: 'Chicken Tandoori', desc: 'Chicken Tikka, Onions, Seekh, Paprika & Tandoori Sauce', sizes: [{s:'7"',p:290},{s:'10"',p:699},{s:'12"',p:799}], cat: 'nonveg', best: false },
-            { id: 6, name: 'Meat Zaa', desc: 'Chicken Tikka, Mutton Seekh, Jalapenos & Paprika', sizes: [{s:'7"',p:350},{s:'10"',p:699},{s:'12"',p:999}], cat: 'nonveg', best: true },
-            { id: 7, name: 'Italy Street', desc: 'Capsicum, Chicken Tikka, Salami, BBQ Chicken & Jalapeno Sauce', sizes: [{s:'7"',p:350},{s:'10"',p:699},{s:'12"',p:999}], cat: 'nonveg', best: false },
-            { id: 8, name: 'Fire of Chicken', desc: 'Chilli Garlic, Onion, Capsicum, Jalapeno, Tikka, Seekh & BBQ', sizes: [{s:'7"',p:350},{s:'10"',p:699},{s:'12"',p:999}], cat: 'nonveg', best: false },
-            { id: 9, name: 'Cheezy Chicken', desc: 'Liquid Cheese, Onion, Olives, BBQ Chicken, Salami & Smoked', sizes: [{s:'7"',p:350},{s:'10"',p:699},{s:'12"',p:999}], cat: 'nonveg', best: true },
-            { id: 10, name: 'Peri Peri Chicken', desc: 'Peri Peri Sauce, Onion, Olives, BBQ, Salami, Seekh & Tikka', sizes: [{s:'7"',p:350},{s:'10"',p:699},{s:'12"',p:999}], cat: 'nonveg', best: false },
-            { id: 11, name: 'Margherita', desc: 'Only Cheese - Classic Favorite', sizes: [{s:'7"',p:180},{s:'10"',p:390},{s:'12"',p:499}], cat: 'veg', best: true },
-            { id: 12, name: 'Golden Gate', desc: 'Onion & Golden Corn', sizes: [{s:'7"',p:180},{s:'10"',p:390},{s:'12"',p:499}], cat: 'veg', best: false },
-            { id: 13, name: 'Paneer Filling', desc: 'Paneer, Tomato, Capsicum & Sweet Corn', sizes: [{s:'7"',p:210},{s:'10"',p:449},{s:'12"',p:699}], cat: 'veg', best: true },
-            { id: 14, name: 'Burn to Spice', desc: 'Chilli Garlic, Capsicum, Jalapeños, Olives & Mushroom', sizes: [{s:'7"',p:210},{s:'10"',p:449},{s:'12"',p:699}], cat: 'veg', best: false },
-            { id: 15, name: 'Fresh Garden', desc: 'Onion, Capsicum, Tomato & Mushroom', sizes: [{s:'7"',p:210},{s:'10"',p:449},{s:'12"',p:699}], cat: 'veg', best: false },
-            { id: 16, name: 'Toronto Retreat', desc: 'Capsicum, Tomato, Paneer, Paprika & Black Olives', sizes: [{s:'7"',p:290},{s:'10"',p:599},{s:'12"',p:799}], cat: 'veg', best: false },
-            { id: 17, name: 'Spice It Up', desc: 'Chilli Garlic, Onion, Paneer, Olives, Mushroom & Jalapeños', sizes: [{s:'7"',p:290},{s:'10"',p:599},{s:'12"',p:799}], cat: 'veg', best: false },
-            { id: 18, name: 'Cheezy Garden', desc: 'Liquid Cheese, Onion, Capsicum, Paneer, Sweet Corn & Olives', sizes: [{s:'7"',p:290},{s:'10"',p:599},{s:'12"',p:799}], cat: 'veg', best: false },
-            { id: 19, name: 'Peri Peri Veg', desc: 'Peri Peri Sauce, Onion, Paneer, Mushroom & Paprika', sizes: [{s:'7"',p:290},{s:'10"',p:599},{s:'12"',p:799}], cat: 'veg', best: true }
-        ];
+        // App State
+        let menuItems = [];
+        let orders = [];
+        let discounts = [];
+        let cart = [];
+        let selectedSizes = {};
+        let activeDiscount = null;
+        let currentFilter = 'all';
 
-        var cart = JSON.parse(localStorage.getItem('ufosCartV8')) || [];
-        var selectedSizes = {};
-        var buttonTimers = {};
-        var toastTimer = null;
+        // Load cart from localStorage
+        try { let saved = localStorage.getItem('ufos_cart'); if(saved) cart = JSON.parse(saved); } catch(e) {}
 
-        function saveCart() { localStorage.setItem('ufosCartV8', JSON.stringify(cart)); refreshCartUI(); }
+        function showToast(msg) { let t = document.getElementById('toastMsg'); t.innerText = msg; t.classList.add('visible'); setTimeout(() => t.classList.remove('visible'), 2000); }
+        function saveCart() { localStorage.setItem('ufos_cart', JSON.stringify(cart)); updateCartBadge(); }
+        function getCartCount() { return cart.reduce((s, i) => s + i.qty, 0); }
+        function getSubtotal() { return cart.reduce((s, i) => s + (i.price * i.qty), 0); }
+        function getDiscountAmount() { if (!activeDiscount) return 0; let sub = getSubtotal(); if (activeDiscount.minOrder && sub < activeDiscount.minOrder) return 0; return activeDiscount.type === 'percentage' ? Math.round(sub * activeDiscount.value / 100) : Math.min(activeDiscount.value, sub); }
+        function getTotal() { return getSubtotal() - getDiscountAmount(); }
 
-        function addToCart(name, price, size, btnElement) {
-            if (selectedSizes[name]) { price = selectedSizes[name].price; size = selectedSizes[name].size; }
-            var existing = cart.find(function(i) { return i.name === name && i.size === size; });
-            if (existing) { existing.quantity++; } else { cart.push({ name: name, price: price, size: size, quantity: 1 }); }
-            saveCart();
-            if (btnElement) {
-                var orig = btnElement.textContent;
-                btnElement.textContent = '✓ Added!';
-                btnElement.classList.add('added');
-                var key = name + '_' + size;
-                if (buttonTimers[key]) clearTimeout(buttonTimers[key]);
-                buttonTimers[key] = setTimeout(function() { btnElement.textContent = orig; btnElement.classList.remove('added'); }, 1000);
-            }
-            showToast(name + ' added to cart 🍕');
-        }
-
-        function addOfferToCart(name, price) {
-            var existing = cart.find(function(i) { return i.name === name; });
-            if (existing) { existing.quantity++; } else { cart.push({ name: name, price: price, size: '7 inch (8 Pizzas)', quantity: 1 }); }
-            saveCart();
-            showToast(name + ' added to cart 🍕');
-        }
-
-        function removeFromCart(index) { cart.splice(index, 1); saveCart(); }
-        function updateCartQty(index, delta) {
-            if (cart[index].quantity + delta <= 0) { removeFromCart(index); return; }
-            cart[index].quantity += delta; saveCart();
-        }
-
-        function clearCart() {
-            if (cart.length === 0) { showToast('Cart is already empty'); return; }
-            cart = []; saveCart(); closeCart(); showToast('Cart cleared');
-        }
-
-        function getCartTotal() { return cart.reduce(function(t, i) { return t + i.price * i.quantity; }, 0); }
-        function getCartCount() { return cart.reduce(function(t, i) { return t + i.quantity; }, 0); }
-
-        function refreshCartUI() { updateBadges(); renderCartDrawer(); }
-
-        function updateBadges() {
-            var c = getCartCount();
-            var hb = document.getElementById('headerCartBadge');
-            hb.textContent = c;
-            hb.classList.toggle('show', c > 0);
-            document.getElementById('bottomCartCount').textContent = c;
-        }
-
+        function updateCartBadge() { let c = getCartCount(); let badge = document.getElementById('cartBadge'); if(badge) { badge.innerText = c; badge.classList.toggle('show', c > 0); } document.getElementById('bottomCartCount').innerText = c; }
+        
         function renderCartDrawer() {
-            var body = document.getElementById('cartBody');
-            var footer = document.getElementById('cartFooter');
-            if (cart.length === 0) {
-                body.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🍕</div><p>Your cart is empty</p><p style="font-size:0.7rem;">Add some delicious pizza!</p></div>';
-                footer.innerHTML = '';
-            } else {
-                var h = '';
-                for (var i = 0; i < cart.length; i++) {
-                    var item = cart[i];
-                    h += '<div class="cart-item"><div class="cart-item-details"><h4>' + item.name + '</h4><span class="meta">' + item.size + ' · ₹' + item.price + ' × ' + item.quantity + '</span></div><div class="cart-item-controls"><div class="qty-control"><button class="qty-btn" data-action="decrease" data-index="' + i + '">−</button><span class="qty-value">' + item.quantity + '</span><button class="qty-btn" data-action="increase" data-index="' + i + '">+</button></div><span class="cart-item-price">₹' + (item.price * item.quantity) + '</span><button class="remove-item-btn" data-action="remove" data-index="' + i + '">✕</button></div></div>';
-                }
-                body.innerHTML = h;
-                footer.innerHTML = '<div class="cart-summary"><span>Total (' + getCartCount() + ' items)</span><span class="cart-total-amount">₹' + getCartTotal() + '</span></div><button class="cart-checkout-btn" id="checkoutBtn">💬 Order Now via WhatsApp</button>';
-                attachCartItemEvents();
-            }
-        }
-
-        function attachCartItemEvents() {
-            document.querySelectorAll('#cartBody .qty-btn').forEach(function(b) {
-                b.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    var a = this.getAttribute('data-action');
-                    var i = parseInt(this.getAttribute('data-index'));
-                    if (a === 'increase') updateCartQty(i, 1);
-                    else updateCartQty(i, -1);
-                });
+            let body = document.getElementById('cartBody'); let footer = document.getElementById('cartFooter');
+            if(!cart.length) { body.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🍕</div><p>Your cart is empty</p></div>'; footer.innerHTML = ''; return; }
+            let html = '';
+            cart.forEach((item, idx) => {
+                html += `<div class="cart-item"><div class="cart-item-details"><h4>${escapeHtml(item.name)}</h4><span class="meta">${item.size} · ₹${item.price} each</span></div><div class="cart-item-controls"><span class="cart-item-price">₹${item.price * item.qty}</span><button class="qty-btn" onclick="updateCartQty(${idx}, -1)">−</button><span style="min-width:24px;text-align:center;">${item.qty}</span><button class="qty-btn" onclick="updateCartQty(${idx}, 1)">+</button><button class="remove-item-btn" onclick="removeCartItem(${idx})">✕</button></div></div>`;
             });
-            document.querySelectorAll('#cartBody .remove-item-btn').forEach(function(b) {
-                b.addEventListener('click', function(e) { e.stopPropagation(); removeFromCart(parseInt(this.getAttribute('data-index'))); });
-            });
-            var cb = document.getElementById('checkoutBtn');
-            if (cb) cb.addEventListener('click', checkoutWhatsApp);
+            body.innerHTML = html;
+            let sub = getSubtotal(), disc = getDiscountAmount(), total = getTotal();
+            footer.innerHTML = `<div class="cart-summary"><span>Subtotal</span><span>₹${sub}</span></div>${disc > 0 ? `<div class="cart-discount">🏷️ Discount: -₹${disc}</div>` : ''}<div class="cart-summary"><span>Total (${getCartCount()} items)</span><span class="cart-total-amount">₹${total}</span></div><div class="delivery-form"><h4>📝 Delivery Information</h4><input type="text" id="deliveryName" class="form-input" placeholder="Full Name *"><input type="tel" id="deliveryPhone" class="form-input" placeholder="Phone Number *"><textarea id="deliveryAddress" class="form-input" rows="2" placeholder="Delivery Address *"></textarea><input type="text" id="deliveryNotes" class="form-input" placeholder="Special instructions (optional)"></div><button id="cartCheckoutBtn" class="btn btn-whatsapp btn-full">💬 Place Order via WhatsApp</button>`;
+            document.getElementById('cartCheckoutBtn')?.addEventListener('click', placeOrder);
         }
+        window.updateCartQty = (idx, delta) => { let newQty = cart[idx].qty + delta; if(newQty <= 0) cart.splice(idx,1); else cart[idx].qty = newQty; saveCart(); renderCartDrawer(); updateCartBadge(); };
+        window.removeCartItem = (idx) => { cart.splice(idx,1); saveCart(); renderCartDrawer(); updateCartBadge(); };
+        function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
 
-        function openCart() { renderCartDrawer(); document.getElementById('cartDrawer').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
-        function closeCart() { document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); document.body.style.overflow = ''; }
-
-        function checkoutWhatsApp() {
-            if (cart.length === 0) { showToast('Add items to your cart first!'); return; }
-            var m = '🍕 *New Order - UFO\'S PIZZA*%0A📍 Kathmandu, Nepal%0A%0A';
-            cart.forEach(function(item, i) { m += (i+1) + '. ' + item.name + '%0A   📏 ' + item.size + ' × ' + item.quantity + ' = ₹' + (item.price*item.quantity) + '%0A%0A'; });
-            m += '%0A💰 *Total: ₹' + getCartTotal() + '*%0A📦 *Items: ' + getCartCount() + '*%0A%0A🚚 Delivery via Pathao%0A⏰ Pre-order: 30min-2hr%0A%0A✅ Please confirm & share delivery time.%0A🙏 Thank you!';
-            window.open('https://wa.me/919797621338?text=' + m, '_blank');
-            showToast('Opening WhatsApp...');
-        }
-
-        function showToast(msg) {
-            var t = document.getElementById('toast');
-            if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
-            t.classList.remove('visible');
-            setTimeout(function() { t.textContent = msg; t.classList.add('visible'); toastTimer = setTimeout(function() { t.classList.remove('visible'); toastTimer = null; }, 2000); }, 50);
-        }
-
-        function filterMenu(cat) {
-            document.querySelectorAll('#categoryFilter .filter-chip').forEach(function(c) { c.classList.remove('active'); if (c.getAttribute('data-filter') === cat) c.classList.add('active'); });
-            document.querySelectorAll('#menuList .menu-item').forEach(function(i) {
-                if (cat === 'all') i.style.display = '';
-                else if (cat === 'bestseller') i.style.display = i.getAttribute('data-best') === 'true' ? '' : 'none';
-                else i.style.display = i.getAttribute('data-cat') === cat ? '' : 'none';
-            });
-        }
-
-        function selectSize(el, name, price, size) {
-            el.parentElement.querySelectorAll('.size-option').forEach(function(s) { s.classList.remove('selected'); });
-            el.classList.add('selected');
-            selectedSizes[name] = { price: price, size: size };
+        async function placeOrder() {
+            if(!cart.length) { showToast("Cart is empty"); return; }
+            let name = document.getElementById('deliveryName')?.value.trim();
+            let phone = document.getElementById('deliveryPhone')?.value.trim();
+            let address = document.getElementById('deliveryAddress')?.value.trim();
+            if(!name || !phone || !address) { showToast("Please fill all required fields"); return; }
+            let orderId = "UFO" + Date.now().toString().slice(-6);
+            let sub = getSubtotal(), disc = getDiscountAmount(), total = getTotal();
+            let newOrder = { id: orderId, customerName: name, phone, address, items: cart.map(i => ({ name: i.name, price: i.price, size: i.size, quantity: i.qty })), subtotal: sub, discount: disc, total, status: "pending", timestamp: new Date().toISOString() };
+            let ordersSnap = await db.collection('data').doc('orders').get();
+            let existing = ordersSnap.exists ? ordersSnap.data().items : [];
+            await db.collection('data').doc('orders').set({ items: [newOrder, ...existing] });
+            let msg = `🍕 *UFO'S PIZZA Order*%0AOrder ID: ${orderId}%0A👤 ${name}%0A📞 ${phone}%0A📍 ${address}%0A%0A${cart.map(i => `• ${i.name} (${i.size}) x${i.qty} = ₹${i.price * i.qty}`).join('%0A')}%0A%0A💰 Total: ₹${total}%0A%0APlease confirm my order. Thank you!`;
+            window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
+            cart = []; saveCart(); renderCartDrawer(); updateCartBadge(); closeCartDrawer();
+            document.getElementById('successOrderId').innerText = orderId;
+            document.getElementById('successModal').classList.add('open');
+            showToast(`Order placed! ID: ${orderId}`);
         }
 
         function renderMenu() {
-            var c = document.getElementById('menuList'), h = '';
-            MENU_DATA.forEach(function(item) {
-                var d = item.sizes[0];
-                h += '<div class="menu-item" data-cat="' + item.cat + '" data-best="' + item.best + '"><div class="menu-item-header"><h3 class="menu-item-name">' + item.name + '</h3>' + (item.best ? '<span class="menu-item-badge">★ Popular</span>' : '') + '</div><p class="menu-item-desc">' + item.desc + '</p><div class="menu-item-sizes">';
-                item.sizes.forEach(function(s, idx) { h += '<button class="size-option' + (idx===0?' selected':'') + '" data-item-name="' + item.name + '" data-price="' + s.p + '" data-size="' + s.s + '"><span class="size-label">' + s.s + '</span><span class="size-price">₹' + s.p + '</span></button>'; });
-                h += '</div><button class="menu-item-action" data-item-name="' + item.name + '" data-default-price="' + d.p + '" data-default-size="' + d.s + '">🛒 Add to Cart</button></div>';
+            let container = document.getElementById('menuList'); if(!container) return;
+            let filtered = menuItems.filter(m => m.status === 'active');
+            if(currentFilter === 'nonveg') filtered = filtered.filter(m => m.cat === 'nonveg');
+            else if(currentFilter === 'veg') filtered = filtered.filter(m => m.cat === 'veg');
+            else if(currentFilter === 'bestseller') filtered = filtered.filter(m => m.best === true);
+            let html = '';
+            filtered.forEach(item => {
+                let sizes = item.pricingType === 'multiple' ? item.sizes : [{ size: 'Regular', price: item.singlePrice }];
+                let defaultSize = sizes[0];
+                let basePrice = defaultSize.price;
+                if(activeDiscount) basePrice = activeDiscount.type === 'percentage' ? Math.round(defaultSize.price * (1 - activeDiscount.value/100)) : Math.max(0, defaultSize.price - activeDiscount.value);
+                html += `<div class="menu-item"><div class="menu-item-header"><h3 class="menu-item-name">${escapeHtml(item.name)} ${item.best ? '<span class="menu-item-badge">⭐ Popular</span>' : ''}</h3></div><p class="menu-item-desc">${escapeHtml(item.desc)}</p><div class="menu-item-sizes">${sizes.map((sz, idx) => { let finalPrice = activeDiscount ? (activeDiscount.type === 'percentage' ? Math.round(sz.price * (1 - activeDiscount.value/100)) : Math.max(0, sz.price - activeDiscount.value)) : sz.price; return `<button class="size-option ${idx === 0 ? 'selected' : ''}" onclick="selectSizeItem(this, '${escapeHtml(item.name).replace(/'/g, "\\'")}', ${finalPrice}, '${sz.size}')"><span class="size-label">${sz.size}</span><br><span class="size-price">₹${finalPrice}</span></button>`; }).join('')}</div><button class="btn-add" onclick="addToCartItem('${escapeHtml(item.name).replace(/'/g, "\\'")}', ${basePrice}, '${defaultSize.size}')">🛒 Add to Cart</button></div>`;
             });
-            c.innerHTML = h;
-            attachMenuEvents();
+            container.innerHTML = html;
+        }
+        window.selectSizeItem = (el, name, price, size) => { el.parentElement.querySelectorAll('.size-option').forEach(s => s.classList.remove('selected')); el.classList.add('selected'); selectedSizes[name] = { price, size }; };
+        window.addToCartItem = (name, defaultPrice, defaultSize) => { let selected = selectedSizes[name]; let finalPrice = selected ? selected.price : defaultPrice; let finalSize = selected ? selected.size : defaultSize; let existing = cart.find(i => i.name === name && i.size === finalSize); if(existing) existing.qty++; else cart.push({ name, price: finalPrice, size: finalSize, qty: 1 }); saveCart(); renderCartDrawer(); showToast(`${name} added`); };
+
+        function renderOffers() { let container = document.getElementById('offersContainer'); if(!activeDiscount) { container.innerHTML = '<div class="offer-card"><div class="offer-info"><h3>No active offer</h3><p>Check back soon!</p></div></div>'; return; } container.innerHTML = `<div class="offer-card featured"><div class="offer-info"><div class="offer-tag">🔥 ACTIVE</div><h3>${activeDiscount.name}</h3><p>${activeDiscount.type === 'percentage' ? activeDiscount.value + '% OFF on all pizzas' : '₹' + activeDiscount.value + ' OFF'} ${activeDiscount.minOrder ? `(Min ₹${activeDiscount.minOrder})` : ''}</p></div><div class="offer-price">${activeDiscount.type === 'percentage' ? activeDiscount.value + '%' : '₹' + activeDiscount.value}</div></div>`; }
+
+        async function trackOrder() { let id = document.getElementById('trackOrderInput').value.trim(); let display = document.getElementById('orderStatusDisplay'); let content = document.getElementById('orderStatusContent'); if(!id) { showToast("Enter Order ID"); return; } content.innerHTML = '<div style="text-align:center;padding:20px;"><div class="loading-spinner" style="width:24px;height:24px;border:2px solid rgba(255,255,255,0.2);border-top-color:var(--red);border-radius:50%;display:inline-block;animation:spin 0.7s linear infinite;"></div><p style="margin-top:8px;">Searching...</p></div>'; display.classList.add('active'); let snap = await db.collection('data').doc('orders').get(); let allOrders = snap.exists ? snap.data().items : []; let order = allOrders.find(o => o.id === id); if(order) { let statusMap = { pending:'Pending', preparing:'Preparing', ready:'Ready', delivered:'Delivered' }; content.innerHTML = `<div><strong>Order ID:</strong> ${order.id} <span class="status-badge status-${order.status}">${statusMap[order.status] || order.status}</span></div><div><strong>Customer:</strong> ${order.customerName}</div><div><strong>Total:</strong> ₹${order.total}</div><div><strong>Items:</strong> ${order.items.map(i => i.name + ' x' + i.quantity).join(', ')}</div><div style="margin-top:8px;font-size:0.7rem;">${new Date(order.timestamp).toLocaleString()}</div>`; } else { content.innerHTML = '<div style="text-align:center;padding:16px;">🔍 Order not found</div>'; } }
+
+        function openCartDrawer() { document.getElementById('cartDrawer').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); renderCartDrawer(); }
+        function closeCartDrawer() { document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); }
+
+        function setupRealtime() {
+            db.collection('data').doc('menu').onSnapshot(doc => { if(doc.exists) { menuItems = doc.data().items || []; renderMenu(); } });
+            db.collection('data').doc('discounts').onSnapshot(doc => { if(doc.exists) { discounts = doc.data().items || []; activeDiscount = discounts.find(d => d.active === true) || null; renderOffers(); renderMenu(); } });
+        }
+        async function initData() {
+            let menuSnap = await db.collection('data').doc('menu').get();
+            if(!menuSnap.exists) {
+                let defaultMenu = [
+                    { id:1, name:'Margherita', desc:'Classic cheese pizza', pricingType:'multiple', sizes:[{size:'7"',price:180},{size:'10"',price:390}], cat:'veg', best:true, status:'active' },
+                    { id:2, name:'Chicken Delight', desc:'Chicken Tikka & onion', pricingType:'multiple', sizes:[{size:'7"',price:220},{size:'10"',price:499}], cat:'nonveg', best:false, status:'active' },
+                    { id:3, name:'Hot Tandoori', desc:'Chicken Tikka, jalapenos', pricingType:'multiple', sizes:[{size:'7"',price:290},{size:'10"',price:699}], cat:'nonveg', best:true, status:'active' },
+                    { id:4, name:'Paneer Filling', desc:'Paneer, capsicum, corn', pricingType:'multiple', sizes:[{size:'7"',price:210},{size:'10"',price:449}], cat:'veg', best:true, status:'active' }
+                ];
+                await db.collection('data').doc('menu').set({ items: defaultMenu });
+            }
+            let discSnap = await db.collection('data').doc('discounts').get();
+            if(!discSnap.exists) await db.collection('data').doc('discounts').set({ items: [{ id:1, name:'Welcome 15% OFF', type:'percentage', value:15, minOrder:0, active:true }] });
+            let ordersSnap = await db.collection('data').doc('orders').get();
+            if(!ordersSnap.exists) await db.collection('data').doc('orders').set({ items: [] });
+            setupRealtime();
         }
 
-        function attachMenuEvents() {
-            document.querySelectorAll('#menuList .size-option').forEach(function(o) { o.addEventListener('click', function(e) { e.stopPropagation(); selectSize(this, this.getAttribute('data-item-name'), parseInt(this.getAttribute('data-price')), this.getAttribute('data-size')); }); });
-            document.querySelectorAll('#menuList .menu-item-action').forEach(function(b) { b.addEventListener('click', function(e) { e.stopPropagation(); var n = this.getAttribute('data-item-name'), p = parseInt(this.getAttribute('data-default-price')), s = this.getAttribute('data-default-size'); if (selectedSizes[n]) { p = selectedSizes[n].price; s = selectedSizes[n].size; } addToCart(n, p, s, this); }); });
-        }
-
-        function init() {
-            renderMenu(); updateBadges(); renderCartDrawer();
-            document.getElementById('cartOverlay').addEventListener('click', closeCart);
-            document.getElementById('cartIconBtn').addEventListener('click', openCart);
-            document.getElementById('bottomCartBtn').addEventListener('click', openCart);
-            document.getElementById('clearCartBtn').addEventListener('click', clearCart);
-            document.getElementById('orderNowBtn').addEventListener('click', checkoutWhatsApp);
-            document.querySelectorAll('#categoryFilter .filter-chip').forEach(function(c) { c.addEventListener('click', function() { filterMenu(this.getAttribute('data-filter')); }); });
-            document.querySelectorAll('.add-offer-btn').forEach(function(b) { b.addEventListener('click', function() { addOfferToCart(this.getAttribute('data-name'), parseInt(this.getAttribute('data-price'))); }); });
-            document.getElementById('viewMenuBtn').addEventListener('click', function(e) { e.preventDefault(); document.getElementById('menu').scrollIntoView({ behavior: 'smooth' }); });
-            var sy = 0, dr = document.getElementById('cartDrawer');
-            dr.addEventListener('touchstart', function(e) { sy = e.touches[0].clientY; }, { passive: true });
-            dr.addEventListener('touchmove', function(e) { if (e.touches[0].clientY - sy > 70) closeCart(); }, { passive: true });
-            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeCart(); });
-        }
-
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-        else init();
+        document.getElementById('cartIconBtn')?.addEventListener('click', openCartDrawer);
+        document.getElementById('bottomCartBtn')?.addEventListener('click', openCartDrawer);
+        document.getElementById('cartOverlay')?.addEventListener('click', closeCartDrawer);
+        document.getElementById('clearCartBtn')?.addEventListener('click', () => { cart = []; saveCart(); renderCartDrawer(); updateCartBadge(); showToast("Cart cleared"); });
+        document.getElementById('checkoutMainBtn')?.addEventListener('click', () => { openCartDrawer(); setTimeout(() => document.getElementById('cartCheckoutBtn')?.click(), 150); });
+        document.getElementById('trackOrderBtn')?.addEventListener('click', trackOrder);
+        document.getElementById('closeSuccessBtn')?.addEventListener('click', () => document.getElementById('successModal').classList.remove('open'));
+        document.getElementById('openWABtn')?.addEventListener('click', () => { let oid = document.getElementById('successOrderId').innerText; if(oid) window.open(`https://wa.me/${WA_NUMBER}?text=I%20just%20placed%20order%20${oid}`, '_blank'); document.getElementById('successModal').classList.remove('open'); });
+        document.querySelectorAll('#categoryFilter .filter-chip').forEach(btn => { btn.addEventListener('click', (e) => { document.querySelectorAll('#categoryFilter .filter-chip').forEach(c => c.classList.remove('active')); e.target.classList.add('active'); currentFilter = e.target.dataset.filter; renderMenu(); }); });
+        document.querySelectorAll('.size-option').forEach(el => { el.addEventListener('click', function(e) { e.stopPropagation(); }); });
+        // Add spin animation keyframes
+        const style = document.createElement('style');
+        style.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+        document.head.appendChild(style);
+        
+        updateCartBadge();
+        initData();
     </script>
 </body>
 </html>
