@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0d0221">
+    <title>UFO'S PIZZA - Admin Dashboard | Est. 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛸</text></svg>">
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--red:#e6392a;--red-dark:#c1121f;--red-light:#ff4d3a;--green:#00ff88;--green-dark:#00cc6a;--yellow:#ffd700;--orange:#ff6b35;--purple:#7b2fff;--pink:#ff6b9d;--bg:#0d0221;--bg2:#0f0a2e;--card:rgba(15,10,46,0.95);--text:#f8f9fa;--text2:#adb5bd;--text3:#6c757d;--border:rgba(230,57,42,0.25);--radius:14px;--radius-sm:8px}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);background-image:radial-gradient(ellipse at 30% 20%,rgba(230,57,42,0.05) 0%,transparent 50%),radial-gradient(ellipse at 70% 60%,rgba(0,255,136,0.03) 0%,transparent 50%);color:var(--text);line-height:1.5;min-height:100vh}
+        .login-container{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:1000}
+        .login-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:40px 28px;max-width:400px;width:90%;text-align:center;backdrop-filter:blur(10px)}
+        .login-card h1{font-size:1.4rem;font-weight:900;margin-bottom:8px}
+        .login-card .ufo{color:var(--green)}.login-card .pizza{color:var(--text)}
+        .login-card .sub{color:var(--green);font-size:0.7rem;margin-bottom:24px}
+        .form-input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.05);color:var(--text);font-size:0.85rem;margin-bottom:16px}
+        .form-input:focus{outline:none;border-color:var(--red)}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:12px;font-size:0.75rem;font-weight:600;cursor:pointer;border:none;transition:all 0.15s}
+        .btn-red{background:var(--red);color:white}
+        .btn-outline{background:transparent;color:var(--text2);border:1px solid var(--border)}
+        .btn-sm{padding:6px 12px;font-size:0.65rem}
+        .btn-danger{background:transparent;color:#f87171;border:1px solid rgba(248,113,113,0.3)}
+        .admin-panel{display:none}
+        .sidebar{position:fixed;left:0;top:0;width:280px;height:100vh;background:rgba(13,2,33,0.98);backdrop-filter:blur(20px);border-right:1px solid var(--border);z-index:100;overflow-y:auto;transition:transform 0.3s ease;transform:translateX(0)}
+        .sidebar-header{padding:20px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+        .sidebar-logo{display:flex;align-items:center;gap:12px}
+        .sidebar-logo-icon{width:44px;height:44px;background:rgba(0,255,136,0.1);border:2px solid var(--green);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+        .sidebar-logo-text{font-size:1rem;font-weight:800}
+        .sidebar-logo-text .ufo{color:var(--green)}
+        .sidebar-subtitle{font-size:0.55rem;color:var(--text3);margin-top:2px}
+        .sidebar-close-btn{display:none;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:8px;cursor:pointer;align-items:center;justify-content:center;font-size:1rem}
+        .sidebar-close-btn:hover{background:var(--red);border-color:var(--red);color:white}
+        .sidebar-nav{padding:16px 12px}
+        .nav-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:var(--text2);font-size:0.8rem;font-weight:500;cursor:pointer;margin-bottom:4px;width:100%;background:none;border:none;text-align:left}
+        .nav-item:hover{background:rgba(255,255,255,0.04);color:var(--text)}
+        .nav-item.active{background:linear-gradient(135deg,rgba(230,57,42,0.15),rgba(230,57,42,0.05));color:white;border-left:2px solid var(--red)}
+        .nav-badge{margin-left:auto;background:var(--red);color:white;font-size:0.6rem;padding:2px 8px;border-radius:10px}
+        .main-content{margin-left:280px;min-height:100vh}
+        .top-header{background:rgba(13,2,33,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:90;flex-wrap:wrap;gap:12px}
+        .header-left{display:flex;align-items:center;gap:12px}
+        .menu-toggle{display:none;background:var(--card);border:1px solid var(--border);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1.1rem;align-items:center;justify-content:center;color:var(--text)}
+        .menu-toggle:hover{border-color:var(--red);color:var(--red-light)}
+        .header-left h1{font-size:1.2rem;font-weight:700}
+        .header-left p{font-size:0.7rem;color:var(--text3)}
+        .header-stats{display:flex;gap:12px}
+        .stat-badge{background:var(--card);padding:6px 14px;border-radius:20px;font-size:0.7rem;border:1px solid var(--border)}
+        .page-content{padding:20px 24px}
+        .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+        .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+        .stat-card i{font-size:1.2rem;color:var(--red-light)}
+        .stat-card-value{font-size:1.8rem;font-weight:800;margin-top:8px}
+        .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:20px}
+        .panel-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+        .panel-title{font-size:0.95rem;font-weight:700}
+        .table-wrap{overflow-x:auto;padding:0}
+        table{width:100%;border-collapse:collapse}
+        th{padding:12px 14px;text-align:left;font-size:0.65rem;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border)}
+        td{padding:12px 14px;font-size:0.75rem;border-bottom:1px solid rgba(255,255,255,0.05)}
+        tr:hover{background:rgba(255,255,255,0.02)}
+        .badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:0.65rem;font-weight:600}
+        .badge-pending{background:rgba(245,158,11,0.15);color:#fbbf24}
+        .badge-preparing{background:rgba(139,92,246,0.15);color:#a78bfa}
+        .badge-ready{background:rgba(16,185,129,0.15);color:#34d399}
+        .badge-delivered{background:rgba(107,114,128,0.15);color:#9ca3af}
+        .badge-active{background:rgba(0,255,136,0.1);color:var(--green)}
+        .badge-inactive{background:rgba(107,114,128,0.1);color:#9ca3af}
+        .order-status-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}
+        .status-card{text-align:center;padding:12px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.02);cursor:pointer;transition:all 0.2s}
+        .status-card:hover{border-color:var(--red);background:rgba(230,57,42,0.05)}
+        .status-card .count{font-size:1.3rem;font-weight:800}
+        .status-card .label{font-size:0.6rem;color:var(--text3);margin-top:4px}
+        
+        /* IMPROVED ORDER STATUS BUTTON DESIGN */
+        .status-action-group{display:flex;gap:6px;flex-wrap:wrap}
+        .status-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:20px;font-size:0.65rem;font-weight:600;cursor:pointer;border:none;transition:all 0.2s ease;background:rgba(255,255,255,0.05);color:var(--text2)}
+        .status-btn i{font-size:0.7rem}
+        .status-btn:hover{transform:translateY(-2px)}
+        .status-btn.pending{background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.3)}
+        .status-btn.pending:hover{background:#fbbf24;color:#1a1a2e;box-shadow:0 2px 8px rgba(245,158,11,0.3)}
+        .status-btn.preparing{background:rgba(139,92,246,0.15);color:#a78bfa;border:1px solid rgba(139,92,246,0.3)}
+        .status-btn.preparing:hover{background:#a78bfa;color:#1a1a2e;box-shadow:0 2px 8px rgba(139,92,246,0.3)}
+        .status-btn.ready{background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3)}
+        .status-btn.ready:hover{background:#34d399;color:#1a1a2e;box-shadow:0 2px 8px rgba(16,185,129,0.3)}
+        .status-btn.delivered{background:rgba(107,114,128,0.15);color:#9ca3af;border:1px solid rgba(107,114,128,0.3)}
+        .status-btn.delivered:hover{background:#9ca3af;color:#1a1a2e;box-shadow:0 2px 8px rgba(107,114,128,0.3)}
+        .status-btn.active-status{background:var(--red);color:white;border-color:var(--red);cursor:default;transform:none}
+        .status-btn.active-status:hover{background:var(--red);transform:none;box-shadow:none}
+        .whatsapp-btn{background:rgba(37,211,102,0.15);color:#25D366;border:1px solid rgba(37,211,102,0.3);padding:6px 10px;border-radius:20px;font-size:0.65rem;cursor:pointer;transition:all 0.2s}
+        .whatsapp-btn:hover{background:#25D366;color:white;transform:translateY(-2px)}
+        
+        .action-btn{background:none;border:1px solid var(--border);border-radius:8px;width:30px;height:30px;cursor:pointer;color:var(--text2);margin:0 2px}
+        .action-btn:hover{border-color:var(--red);color:var(--red-light)}
+        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s}
+        .modal-overlay.open{opacity:1;pointer-events:auto}
+        .modal{background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:600px;max-height:85vh;overflow-y:auto}
+        .modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+        .modal-body{padding:20px}
+        .modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+        .form-group{margin-bottom:14px}
+        .form-label{font-size:0.7rem;font-weight:600;color:var(--text2);margin-bottom:5px;display:block}
+        .form-select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);font-size:0.8rem}
+        .size-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+        .size-row input{flex:1;padding:8px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:white}
+        .add-size-btn{background:none;border:1px dashed var(--border);padding:8px;border-radius:8px;cursor:pointer;font-size:0.7rem;margin-top:6px;width:100%;color:var(--text2)}
+        .add-size-btn:hover{border-color:var(--green);color:var(--green)}
+        .pricing-toggle{display:flex;gap:8px;margin-bottom:16px}
+        .pricing-btn{flex:1;padding:8px;border-radius:10px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:0.7rem;color:var(--text2)}
+        .pricing-btn.active{background:var(--red);border-color:var(--red);color:white}
+        .toast{position:fixed;top:20px;right:20px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 20px;z-index:300;transform:translateX(400px);transition:transform 0.3s;font-size:0.75rem;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+        .toast.show{transform:translateX(0)}
+        .sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99;display:none;opacity:0;transition:opacity 0.3s;pointer-events:none}
+        @media(max-width:768px){
+            .sidebar{transform:translateX(-100%);width:280px}
+            .sidebar.open{transform:translateX(0)}
+            .sidebar-close-btn{display:flex}
+            .sidebar-overlay{display:block}
+            .sidebar-overlay.active{opacity:1;pointer-events:auto}
+            .main-content{margin-left:0}
+            .menu-toggle{display:flex}
+            .stats-grid{grid-template-columns:repeat(2,1fr)}
+            .order-status-cards{grid-template-columns:repeat(3,1fr)}
+            .status-action-group{flex-direction:column;gap:4px}
+            .status-btn{padding:4px 8px;font-size:0.6rem}
+        }
+        .loading{display:inline-block;width:20px;height:20px;border:2px solid rgba(255,255,255,0.2);border-top-color:var(--red);border-radius:50%;animation:spin 0.7s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+    </style>
+</head>
+<body>
+    <div class="toast" id="toastMsg">✅ Success</div>
+    <div class="login-container" id="loginContainer">
+        <div class="login-card">
+            <h1><span class="ufo">UFO'S</span> <span class="pizza">PIZZA</span></h1>
+            <p class="sub">Admin Dashboard</p>
+            <input type="password" id="adminPassword" class="form-input" placeholder="Enter admin password">
+            <button id="loginBtn" class="btn btn-red" style="width:100%">Access Dashboard</button>
+            <div id="loginError" style="color:#f87171;font-size:0.7rem;margin-top:10px;display:none">Wrong password</div>
+        </div>
+    </div>
+
+    <div class="admin-panel" id="adminPanel">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">🛸</div>
+                    <div><div class="sidebar-logo-text"><span class="ufo">UFO'S</span> PIZZA</div><div class="sidebar-subtitle">Admin Control</div></div>
+                </div>
+                <button class="sidebar-close-btn" id="sidebarCloseBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="dashboard"><i class="fas fa-chart-line"></i> Dashboard</button>
+                <button class="nav-item" data-section="orders"><i class="fas fa-clipboard-list"></i> Orders <span class="nav-badge" id="pendingOrderBadge">0</span></button>
+                <button class="nav-item" data-section="menu"><i class="fas fa-pizza-slice"></i> Menu Items</button>
+                <button class="nav-item" data-section="discounts"><i class="fas fa-tag"></i> Discounts</button>
+                <button class="nav-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </nav>
+        </div>
+        <div class="main-content">
+            <div class="top-header">
+                <div class="header-left"><button class="menu-toggle" id="menuToggleBtn"><i class="fas fa-bars"></i></button><div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Overview & Statistics</p></div></div>
+                <div class="header-stats"><div class="stat-badge"><i class="fas fa-sync-alt"></i> Live Sync</div></div>
+            </div>
+            <div class="page-content">
+                <div id="dashboardSection">
+                    <div class="stats-grid" id="statsGrid"></div>
+                    <div class="panel"><div class="panel-header"><span class="panel-title">📋 Recent Orders</span></div><div class="table-wrap"><table id="recentOrdersTable"><thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody><tr><td colspan="4" style="text-align:center">Loading...</td></tr></tbody></table></div></div>
+                </div>
+                <div id="ordersSection" style="display:none">
+                    <div class="order-status-cards" id="statusFilterCards"></div>
+                    <div class="panel"><div class="panel-header"><span class="panel-title">All Orders</span><button class="btn btn-outline btn-sm" id="refreshOrdersBtn"><i class="fas fa-sync-alt"></i> Refresh</button></div><div class="table-wrap"><table id="allOrdersTable"><thead><tr><th>ID</th><th>Customer</th><th>Phone</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div></div>
+                </div>
+                <div id="menuSection" style="display:none"><div class="panel"><div class="panel-header"><span class="panel-title">🍕 Menu Items</span><button class="btn btn-red btn-sm" id="addMenuItemBtn"><i class="fas fa-plus"></i> Add Item</button></div><div class="table-wrap"><table id="menuTable"><thead><tr><th>Name</th><th>Category</th><th>Pricing</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div></div></div>
+                <div id="discountsSection" style="display:none"><div class="panel"><div class="panel-header"><span class="panel-title">🏷️ Discounts & Offers</span><button class="btn btn-red btn-sm" id="addDiscountBtn"><i class="fas fa-plus"></i> Add Discount</button></div><div class="table-wrap"><table id="discountsTable"><thead><tr><th>Name</th><th>Type</th><th>Value</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Modal -->
+    <div class="modal-overlay" id="menuModal"><div class="modal"><div class="modal-header"><h3 id="menuModalTitle">Add Menu Item</h3><button class="action-btn" onclick="closeMenuModal()"><i class="fas fa-times"></i></button></div><div class="modal-body"><input type="hidden" id="menuItemId"><div class="form-group"><label class="form-label">Item Name</label><input type="text" id="itemName" class="form-input" placeholder="e.g., Chicken Delight"></div><div class="form-group"><label class="form-label">Description</label><textarea id="itemDesc" rows="2" placeholder="Delicious pizza with fresh toppings"></textarea></div><div class="form-group"><label class="form-label">Category</label><select id="itemCategory" class="form-select"><option value="veg">🧀 Veg</option><option value="nonveg">🍗 Non-Veg</option></select></div><div class="pricing-toggle"><button type="button" class="pricing-btn active" data-type="multiple" onclick="setPricingType('multiple')">Multiple Sizes</button><button type="button" class="pricing-btn" data-type="single" onclick="setPricingType('single')">Single Price</button></div><div id="multipleSizesDiv"><label class="form-label">Sizes & Prices</label><div id="sizesContainer"></div><button type="button" class="add-size-btn" onclick="addSizeField()">+ Add Size</button></div><div id="singlePriceDiv" style="display:none"><label class="form-label">Price (₹)</label><input type="number" id="singlePrice" class="form-input" placeholder="Price"></div><div class="form-group"><label class="form-label"><input type="checkbox" id="isPopular"> ⭐ Mark as Popular</label></div><div class="form-group"><label class="form-label">Status</label><select id="itemStatus" class="form-select"><option value="active">Active</option><option value="inactive">Inactive</option></select></div></div><div class="modal-footer"><button class="btn btn-outline" onclick="closeMenuModal()">Cancel</button><button class="btn btn-red" id="saveMenuItemBtn">Save Item</button></div></div></div>
+
+    <!-- Discount Modal -->
+    <div class="modal-overlay" id="discountModal"><div class="modal"><div class="modal-header"><h3 id="discountModalTitle">Add Discount</h3><button class="action-btn" onclick="closeDiscountModal()"><i class="fas fa-times"></i></button></div><div class="modal-body"><input type="hidden" id="discountId"><div class="form-group"><label class="form-label">Discount Name</label><input type="text" id="discountName" class="form-input" placeholder="Summer Sale"></div><div class="form-group"><label class="form-label">Type</label><select id="discountType" class="form-select"><option value="percentage">Percentage (%)</option><option value="fixed">Fixed Amount (₹)</option></select></div><div class="form-group"><label class="form-label">Value</label><input type="number" id="discountValue" class="form-input" placeholder="10 or 100"></div><div class="form-group"><label class="form-label">Min Order (₹)</label><input type="number" id="discountMinOrder" class="form-input" value="0"></div><div class="form-group"><label class="form-label"><input type="checkbox" id="discountActive" checked> Activate Immediately</label></div></div><div class="modal-footer"><button class="btn btn-outline" onclick="closeDiscountModal()">Cancel</button><button class="btn btn-red" id="saveDiscountBtn">Save</button></div></div></div>
+
+    <script>
+        const firebaseConfig = { apiKey: "AIzaSyAJSI5oeaoHSiRdSoy8nx-ah8rOmgFw3CI", authDomain: "ufo-989.firebaseapp.com", projectId: "ufo-989", storageBucket: "ufo-989.firebasestorage.app", messagingSenderId: "284045771829", appId: "1:284045771829:web:8a0d92a174380bae01dd7c", measurementId: "G-ZWWD1GEBZG" };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const ADMIN_PASS = "admin";
+        
+        let menuItems = [], allOrders = [], discounts = [];
+        let currentSection = "dashboard";
+        let currentStatusFilter = "all";
+        
+        function showToast(msg, isError=false) { let t=document.getElementById('toastMsg'); t.innerHTML = `<i class="fas fa-${isError?'exclamation-triangle':'check-circle'}"></i> ${msg}`; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
+        function updateBadges() { let pending = allOrders.filter(o=>o.status==='pending').length; document.getElementById('pendingOrderBadge').innerText = pending; }
+        async function loadData() { let menuSnap=await db.collection('data').doc('menu').get(); if(menuSnap.exists) menuItems=menuSnap.data().items||[]; let ordersSnap=await db.collection('data').doc('orders').get(); if(ordersSnap.exists) allOrders=ordersSnap.data().items||[]; let discSnap=await db.collection('data').doc('discounts').get(); if(discSnap.exists) discounts=discSnap.data().items||[]; updateBadges(); renderCurrentView(); }
+        function setupRealtime() { db.collection('data').doc('menu').onSnapshot(d=>{ if(d.exists){ menuItems=d.data().items||[]; renderCurrentView(); } }); db.collection('data').doc('orders').onSnapshot(d=>{ if(d.exists){ allOrders=d.data().items||[]; updateBadges(); renderCurrentView(); } }); db.collection('data').doc('discounts').onSnapshot(d=>{ if(d.exists){ discounts=d.data().items||[]; renderCurrentView(); } }); }
+        async function initDefaultData() { let menuSnap=await db.collection('data').doc('menu').get(); if(!menuSnap.exists){ let defaultMenu=[{id:1,name:'Margherita',desc:'Classic cheese pizza',pricingType:'multiple',sizes:[{size:'7"',price:180},{size:'10"',price:390}],cat:'veg',best:true,status:'active'},{id:2,name:'Chicken Delight',desc:'Chicken Tikka & onions',pricingType:'multiple',sizes:[{size:'7"',price:220},{size:'10"',price:499}],cat:'nonveg',best:false,status:'active'}]; await db.collection('data').doc('menu').set({items:defaultMenu}); } let discSnap=await db.collection('data').doc('discounts').get(); if(!discSnap.exists){ await db.collection('data').doc('discounts').set({items:[{id:1,name:'Welcome 15% OFF',type:'percentage',value:15,minOrder:0,active:true}]}); } let ordersSnap=await db.collection('data').doc('orders').get(); if(!ordersSnap.exists){ await db.collection('data').doc('orders').set({items:[]}); } }
+        
+        function renderDashboard() { let totalOrders=allOrders.length, pending=allOrders.filter(o=>o.status==='pending').length, activeDiscounts=discounts.filter(d=>d.active).length, activeItems=menuItems.filter(m=>m.status==='active').length; document.getElementById('statsGrid').innerHTML = `<div class="stat-card"><i class="fas fa-clipboard-list"></i><div class="stat-card-value">${totalOrders}</div><div>Total Orders</div></div><div class="stat-card"><i class="fas fa-clock"></i><div class="stat-card-value">${pending}</div><div>Pending</div></div><div class="stat-card"><i class="fas fa-tag"></i><div class="stat-card-value">${activeDiscounts}</div><div>Active Offers</div></div><div class="stat-card"><i class="fas fa-pizza-slice"></i><div class="stat-card-value">${activeItems}</div><div>Menu Items</div></div>`; let recent=allOrders.slice(-5).reverse(); let tbody=document.querySelector('#recentOrdersTable tbody'); if(!recent.length) tbody.innerHTML='<tr><td colspan="4" style="text-align:center">No orders yet</td></tr>'; else tbody.innerHTML=recent.map(o=>`<tr><td>${o.id}</td><td>${o.customerName||'N/A'}</td><td>₹${o.total}</td><td><span class="badge badge-${o.status}">${o.status}</span></td></tr>`).join(''); }
+        
+        // IMPROVED: Beautiful status button group renderer
+        function renderStatusButtons(order) {
+            const statuses = [
+                { key: 'pending', label: 'Pending', icon: 'fa-clock' },
+                { key: 'preparing', label: 'Preparing', icon: 'fa-fire' },
+                { key: 'ready', label: 'Ready', icon: 'fa-check-circle' },
+                { key: 'delivered', label: 'Delivered', icon: 'fa-truck' }
+            ];
+            let buttons = '';
+            for(let s of statuses) {
+                let isActive = order.status === s.key;
+                buttons += `<button class="status-btn ${s.key} ${isActive ? 'active-status' : ''}" 
+                    onclick="updateOrderStatus('${order.id}', '${s.key}')" 
+                    ${isActive ? 'disabled' : ''}>
+                    <i class="fas ${s.icon}"></i> ${s.label}
+                </button>`;
+            }
+            return `<div class="status-action-group">${buttons}</div>`;
+        }
+        
+        function renderOrders() { 
+            let filtered = currentStatusFilter==='all' ? allOrders : allOrders.filter(o=>o.status===currentStatusFilter); 
+            filtered = [...filtered].reverse(); 
+            let tbody = document.querySelector('#allOrdersTable tbody'); 
+            if(!filtered.length) tbody.innerHTML='<tr><td colspan="7" style="text-align:center">No orders found</td></tr>'; 
+            else tbody.innerHTML=filtered.map(o=>`<tr>
+                <td><strong>${o.id}</strong></td>
+                <td>${o.customerName||'N/A'}<br><small style="color:var(--text3)">${new Date(o.timestamp).toLocaleDateString()}</small></td>
+                <td>${o.phone||'N/A'}</td>
+                <td>${(o.items||[]).map(i=>i.name).slice(0,2).join(', ')}${(o.items||[]).length>2?'...':''}</td>
+                <td>₹${o.total}</td>
+                <td><span class="badge badge-${o.status}">${o.status}</span></td>
+                <td><div style="display:flex;flex-direction:column;gap:6px;">${renderStatusButtons(o)}<button class="whatsapp-btn" onclick="openWhatsApp('${o.phone||''}','${o.customerName||''}')"><i class="fab fa-whatsapp"></i> Message</button></div></td>
+            </tr>`).join(''); 
+            let statusCounts = {pending:0,preparing:0,ready:0,delivered:0}; 
+            allOrders.forEach(o=>{ if(statusCounts[o.status]!==undefined) statusCounts[o.status]++; }); 
+            document.getElementById('statusFilterCards').innerHTML = `<div class="status-card ${currentStatusFilter==='all'?'active':''}" onclick="setStatusFilter('all')"><div class="count">${allOrders.length}</div><div class="label">All</div></div><div class="status-card" onclick="setStatusFilter('pending')"><div class="count">${statusCounts.pending}</div><div class="label">Pending</div></div><div class="status-card" onclick="setStatusFilter('preparing')"><div class="count">${statusCounts.preparing}</div><div class="label">Preparing</div></div><div class="status-card" onclick="setStatusFilter('ready')"><div class="count">${statusCounts.ready}</div><div class="label">Ready</div></div><div class="status-card" onclick="setStatusFilter('delivered')"><div class="count">${statusCounts.delivered}</div><div class="label">Delivered</div></div>`; 
+        }
+        
+        function setStatusFilter(status) { currentStatusFilter = status; renderOrders(); }
+        window.updateOrderStatus = async (orderId, newStatus) => { 
+            let order = allOrders.find(o=>o.id===orderId); 
+            if(order && order.status !== newStatus){ 
+                let oldStatus = order.status;
+                order.status = newStatus; 
+                await db.collection('data').doc('orders').set({items:allOrders}); 
+                showToast(`Order ${orderId}: ${oldStatus} → ${newStatus} ✨`); 
+                renderOrders(); 
+                renderDashboard(); 
+            } 
+        };
+        window.openWhatsApp = (phone, name) => { let num = phone?.replace(/[^0-9]/g,'') || "9815845376"; window.open(`https://wa.me/${num}?text=Hi%20${encodeURIComponent(name)}%20your%20order%20at%20UFO'S%20PIZZA%20is%20ready!`, '_blank'); };
+        
+        function renderMenu() { let tbody = document.querySelector('#menuTable tbody'); if(!menuItems.length) tbody.innerHTML='<tr><td colspan="5" style="text-align:center">No menu items</td></tr>'; else tbody.innerHTML=menuItems.map(m=>`<tr><td>${m.name} ${m.best?'⭐':''}</td><td>${m.cat==='veg'?'🧀 Veg':'🍗 Non-Veg'}</td><td>${m.pricingType==='multiple'?(m.sizes||[]).map(s=>`${s.size} ₹${s.price}`).join('/'):`₹${m.singlePrice}`}</td><td><span class="badge ${m.status==='active'?'badge-active':'badge-inactive'}">${m.status}</span></td><td><button class="action-btn" onclick="editMenuItem(${m.id})"><i class="fas fa-edit"></i></button><button class="action-btn" onclick="toggleMenuItemStatus(${m.id})"><i class="fas fa-power-off"></i></button><button class="action-btn" onclick="deleteMenuItem(${m.id})"><i class="fas fa-trash"></i></button></td></tr>`).join(''); }
+        window.editMenuItem = (id) => { let item = menuItems.find(m=>m.id===id); if(!item)return; document.getElementById('menuItemId').value = item.id; document.getElementById('itemName').value = item.name; document.getElementById('itemDesc').value = item.desc; document.getElementById('itemCategory').value = item.cat; document.getElementById('isPopular').checked = item.best||false; document.getElementById('itemStatus').value = item.status; if(item.pricingType==='multiple'){ setPricingType('multiple'); document.getElementById('sizesContainer').innerHTML = ''; (item.sizes||[]).forEach(s=>addSizeField(s.size, s.price)); } else { setPricingType('single'); document.getElementById('singlePrice').value = item.singlePrice||0; } document.getElementById('menuModalTitle').innerText = 'Edit Menu Item'; document.getElementById('menuModal').classList.add('open'); };
+        window.toggleMenuItemStatus = async (id) => { let item = menuItems.find(m=>m.id===id); if(item){ item.status = item.status==='active'?'inactive':'active'; await db.collection('data').doc('menu').set({items:menuItems}); showToast(`${item.name} ${item.status}`); renderMenu(); } };
+        window.deleteMenuItem = async (id) => { if(confirm('Delete this item?')){ menuItems = menuItems.filter(m=>m.id!==id); await db.collection('data').doc('menu').set({items:menuItems}); showToast('Item deleted'); renderMenu(); } };
+        function renderDiscounts() { let tbody = document.querySelector('#discountsTable tbody'); if(!discounts.length) tbody.innerHTML='<tr><td colspan="5" style="text-align:center">No discounts</td></tr>'; else tbody.innerHTML=discounts.map(d=>`<tr><td>${d.name}</td><td>${d.type==='percentage'?'Percentage':'Fixed'}</td><td>${d.type==='percentage'?d.value+'%':'₹'+d.value}</td><td><span class="badge ${d.active?'badge-active':'badge-inactive'}">${d.active?'Active':'Inactive'}</span></td><td><button class="action-btn" onclick="editDiscount(${d.id})"><i class="fas fa-edit"></i></button><button class="action-btn" onclick="toggleDiscountStatus(${d.id})"><i class="fas fa-power-off"></i></button><button class="action-btn" onclick="deleteDiscount(${d.id})"><i class="fas fa-trash"></i></button></td></tr>`).join(''); }
+        window.editDiscount = (id) => { let d = discounts.find(d=>d.id===id); if(!d)return; document.getElementById('discountId').value = d.id; document.getElementById('discountName').value = d.name; document.getElementById('discountType').value = d.type; document.getElementById('discountValue').value = d.value; document.getElementById('discountMinOrder').value = d.minOrder||0; document.getElementById('discountActive').checked = d.active; document.getElementById('discountModalTitle').innerText = 'Edit Discount'; document.getElementById('discountModal').classList.add('open'); };
+        window.toggleDiscountStatus = async (id) => { let d = discounts.find(d=>d.id===id); if(d){ if(d.active){ d.active=false; } else { discounts.forEach(disc=>disc.active=false); d.active=true; } await db.collection('data').doc('discounts').set({items:discounts}); showToast('Discount updated'); renderDiscounts(); } };
+        window.deleteDiscount = async (id) => { if(confirm('Delete discount?')){ discounts = discounts.filter(d=>d.id!==id); await db.collection('data').doc('discounts').set({items:discounts}); showToast('Deleted'); renderDiscounts(); } };
+        function renderCurrentView() { if(currentSection==='dashboard') renderDashboard(); else if(currentSection==='orders') renderOrders(); else if(currentSection==='menu') renderMenu(); else if(currentSection==='discounts') renderDiscounts(); }
+        function navigateTo(section) { currentSection = section; document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active')); document.querySelector(`.nav-item[data-section="${section}"]`)?.classList.add('active'); document.getElementById('dashboardSection').style.display = section==='dashboard'?'block':'none'; document.getElementById('ordersSection').style.display = section==='orders'?'block':'none'; document.getElementById('menuSection').style.display = section==='menu'?'block':'none'; document.getElementById('discountsSection').style.display = section==='discounts'?'block':'none'; let titles={dashboard:'Dashboard',orders:'Orders',menu:'Menu Management',discounts:'Discounts'}; document.getElementById('pageTitle').innerText = titles[section]; renderCurrentView(); closeSidebar(); }
+        function openSidebar() { document.getElementById('sidebar').classList.add('open'); document.getElementById('sidebarOverlay').classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('active'); document.body.style.overflow = ''; }
+        window.closeMenuModal = () => document.getElementById('menuModal').classList.remove('open');
+        window.closeDiscountModal = () => document.getElementById('discountModal').classList.remove('open');
+        window.setPricingType = (type) => { document.querySelectorAll('.pricing-btn').forEach(b=>b.classList.remove('active')); document.querySelector(`.pricing-btn[data-type="${type}"]`).classList.add('active'); document.getElementById('multipleSizesDiv').style.display = type==='multiple'?'block':'none'; document.getElementById('singlePriceDiv').style.display = type==='single'?'block':'none'; window.currentPricingType = type; };
+        window.addSizeField = (sizeVal='', priceVal='') => { let cont = document.getElementById('sizesContainer'); let div = document.createElement('div'); div.className = 'size-row'; div.innerHTML = `<input type="text" placeholder="Size (e.g., 7")" value="${sizeVal}"><input type="number" placeholder="Price" value="${priceVal}"><button class="action-btn" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>`; cont.appendChild(div); };
+        document.getElementById('saveMenuItemBtn').onclick = async () => { let id = document.getElementById('menuItemId').value; let name = document.getElementById('itemName').value.trim(); if(!name){ showToast('Enter name',true); return; } let pricingType = window.currentPricingType || 'multiple'; let sizes=[], singlePrice=0; if(pricingType==='multiple'){ document.querySelectorAll('.size-row').forEach(row=>{ let size=row.querySelector('input:first-child').value.trim(); let price=parseInt(row.querySelector('input[type="number"]').value); if(size&&price) sizes.push({size,price}); }); if(!sizes.length){ showToast('Add at least one size',true); return; } } else { singlePrice = parseInt(document.getElementById('singlePrice').value); if(!singlePrice){ showToast('Enter price',true); return; } } let newItem = { id: id?parseInt(id):Date.now(), name, desc:document.getElementById('itemDesc').value, cat:document.getElementById('itemCategory').value, pricingType, sizes, singlePrice, best:document.getElementById('isPopular').checked, status:document.getElementById('itemStatus').value }; if(id){ let idx=menuItems.findIndex(m=>m.id==id); if(idx!==-1) menuItems[idx]=newItem; else menuItems.push(newItem); } else { menuItems.push(newItem); } await db.collection('data').doc('menu').set({items:menuItems}); closeMenuModal(); showToast('Menu saved'); renderMenu(); };
+        document.getElementById('saveDiscountBtn').onclick = async () => { let id = document.getElementById('discountId').value; let name = document.getElementById('discountName').value.trim(); if(!name){ showToast('Enter name',true); return; } let newDisc = { id: id?parseInt(id):Date.now(), name, type:document.getElementById('discountType').value, value:parseInt(document.getElementById('discountValue').value), minOrder:parseInt(document.getElementById('discountMinOrder').value)||0, active:document.getElementById('discountActive').checked }; if(newDisc.active){ discounts.forEach(d=>d.active=false); } if(id){ let idx=discounts.findIndex(d=>d.id==id); if(idx!==-1) discounts[idx]=newDisc; else discounts.push(newDisc); } else { discounts.push(newDisc); } await db.collection('data').doc('discounts').set({items:discounts}); closeDiscountModal(); showToast('Discount saved'); renderDiscounts(); };
+        document.getElementById('addMenuItemBtn').onclick = () => { document.getElementById('menuItemId').value=''; document.getElementById('itemName').value=''; document.getElementById('itemDesc').value=''; setPricingType('multiple'); document.getElementById('sizesContainer').innerHTML=''; addSizeField('7"',0); addSizeField('10"',0); document.getElementById('isPopular').checked=false; document.getElementById('itemStatus').value='active'; document.getElementById('menuModalTitle').innerText='Add Menu Item'; document.getElementById('menuModal').classList.add('open'); };
+        document.getElementById('addDiscountBtn').onclick = () => { document.getElementById('discountId').value=''; document.getElementById('discountName').value=''; document.getElementById('discountType').value='percentage'; document.getElementById('discountValue').value=''; document.getElementById('discountMinOrder').value='0'; document.getElementById('discountActive').checked=true; document.getElementById('discountModalTitle').innerText='Add Discount'; document.getElementById('discountModal').classList.add('open'); };
+        document.getElementById('loginBtn').onclick = () => { let pass = document.getElementById('adminPassword').value; if(pass===ADMIN_PASS){ document.getElementById('loginContainer').style.display='none'; document.getElementById('adminPanel').style.display='block'; initAdmin(); } else { document.getElementById('loginError').style.display='block'; setTimeout(()=>document.getElementById('loginError').style.display='none',2000); } };
+        document.getElementById('logoutBtn').onclick = () => { document.getElementById('loginContainer').style.display='flex'; document.getElementById('adminPanel').style.display='none'; document.getElementById('adminPassword').value=''; closeSidebar(); };
+        document.querySelectorAll('.nav-item[data-section]').forEach(btn=>{ btn.onclick = () => navigateTo(btn.dataset.section); });
+        document.getElementById('menuToggleBtn').onclick = openSidebar;
+        document.getElementById('sidebarCloseBtn').onclick = closeSidebar;
+        document.getElementById('sidebarOverlay').onclick = closeSidebar;
+        document.getElementById('refreshOrdersBtn').onclick = () => { loadData(); showToast('Refreshed'); };
+        async function initAdmin() { await initDefaultData(); await loadData(); setupRealtime(); navigateTo('dashboard'); }
+        window.currentPricingType = 'multiple';
+    </script>
+</body>
+</html>
